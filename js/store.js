@@ -208,11 +208,30 @@ export async function exportData() {
   return pack(lessons, words, { ...state.settings, ...settings }, log || {});
 }
 
+const validLesson = l => typeof l?.id === 'string' && Array.isArray(l.sentences) && l.sentences.length > 0 && l.sentences.every(s => typeof s?.text === 'string');
+/** Các bài trong file sao lưu, hoặc file chỉ có bài (app: 'doc-han-bai'). Bỏ bài trong thùng rác; mỗi bài nhận id mới nên không đè bài đang có. */
+export function readLessons(json, makeId) {
+  const d = JSON.parse(json);
+  if (!['doc-han', 'doc-han-bai'].includes(d?.app) || !Array.isArray(d.lessons) || !d.lessons.every(validLesson)) throw new Error('File này không phải file bài của Đọc Hán.');
+  const now = Date.now(), str = x => (typeof x === 'string' ? x : ''), list = d.lessons.filter(l => !l.deleted).map((l, i) => ({
+    id: makeId(), created: now - i, page: 0, title: str(l.title), youtube: str(l.youtube), tags: Array.isArray(l.tags) ? l.tags.filter(t => typeof t === 'string') : [],
+    kind: l.kind === 'song' ? 'song' : 'text', lang: l.lang === 'yue' ? 'yue' : 'cmn', ...(Number.isFinite(l.shift) && { shift: l.shift }),
+    sentences: l.sentences.map(s => ({ ...s, speaker: str(s.speaker), vi: str(s.vi) })),
+  }));
+  tidy(list, [], {});
+  return list;
+}
+/** Thêm nhiều bài trong một lần ghi, không động tới bài, từ vựng và tiến độ đang có. */
+export async function addLessons(list) {
+  await write(['lessons'], s => list.forEach(l => s.put(l)));
+  list.forEach(l => state.lessons.set(l.id, l));
+}
+
 /** Thay toàn bộ dữ liệu hiện tại bằng bản sao lưu. Kiểm tra trước, ghi trong một giao dịch. */
 export async function importData(json) {
   const d = JSON.parse(json);
-  const ok = d?.app === 'doc-han' && Array.isArray(d.lessons) && Array.isArray(d.words)
-    && d.lessons.every(l => typeof l.id === 'string' && Array.isArray(l.sentences) && l.sentences.length && l.sentences.every(s => typeof s.text === 'string'))
+  if (d?.app === 'doc-han-bai') throw new Error('File này chỉ có bài, không phải bản sao lưu. Hãy dùng mục "Thêm bài từ file".');
+  const ok = d?.app === 'doc-han' && Array.isArray(d.lessons) && Array.isArray(d.words) && d.lessons.every(validLesson)
     && d.words.every(w => typeof w.w === 'string' && ['learning', 'known', 'ignored'].includes(w.status));
   if (!ok) throw new Error('File này không phải bản sao lưu hợp lệ của Đọc Hán.');
   const settings = { ...defaults(), ...d.settings };

@@ -29,7 +29,7 @@ Mở http://localhost:8080. Không mở trực tiếp `index.html` vì trình du
 - **Chép chính tả:** nghe từng câu (theo video nếu bài đã khớp lời), gõ lại chữ Hán hoặc pinyin/Jyutping, app tô chỗ sai, sai thanh, hoặc đúng âm khác chữ.
 - **Giọng đọc:** chọn giọng cho người A và B; từ HSK có bản thu người thật.
 - **Ôn:** 6 dạng câu hỏi (nghĩa, nghe chọn nghĩa, nghe chọn từ, điền câu, cách đọc, xếp câu), lịch FSRS.
-- **Quản lý:** mức thuộc của từng từ dùng chung cho mọi bài, ghi chú, ghép/tách từ, nhãn, nhật ký học, thùng rác 30 ngày, sao lưu, sắp thứ tự bài bằng nút ↑ ↓, xuất Anki.
+- **Quản lý:** mức thuộc của từng từ dùng chung cho mọi bài, ghi chú, ghép/tách từ, nhãn, nhật ký học, thùng rác 30 ngày, sao lưu, thêm vài bài từ file sao lưu mà không đụng dữ liệu đang có, sắp thứ tự bài bằng nút ↑ ↓, xuất Anki.
 - **Dùng được khi mất mạng** sau lần mở đầu tiên (trừ YouTube, giọng trực tuyến, nét chữ và bản thu chưa tải).
 
 Bài và tiến độ nằm trong IndexedDB của trình duyệt. Khóa API nằm riêng trong localStorage, không có trong file sao lưu. App chỉ gọi ra ngoài khi bấm nút AI (gửi nội dung bài tới Google hoặc Anthropic, tùy bên bạn chọn; với khóa Google miễn phí, Google được dùng nội dung đó để cải thiện sản phẩm), khi phát YouTube, và tới jsDelivr khi nghe bản thu hoặc xem nét chữ (tên file chứa chữ đang xem). Giọng trực tuyến của trình duyệt gửi câu cần đọc tới hãng trình duyệt.

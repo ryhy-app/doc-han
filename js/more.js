@@ -7,7 +7,7 @@ import * as media from './media.js';
 import * as claude from './claude.js';
 import * as google from './google.js';
 import { PROVIDERS, getProvider, setProvider } from './llm.js';
-import { h, S, view, toast, ago, zh, langOf, page, setStatus, bulkBar, refreshDue, applyCustom, applyVoices, applyTheme, sayRec, download, backup, loadYue } from './ui.js';
+import { h, S, view, toast, ago, zh, langOf, page, setStatus, bulkBar, refreshDue, applyCustom, applyVoices, applyTheme, sayRec, download, backup, loadYue, newId } from './ui.js';
 
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').replace(/đ/gi, 'd').toLowerCase();
 
@@ -158,6 +158,43 @@ function aiSection() {
   return box;
 }
 
+/** Chọn vài bài trong file sao lưu để thêm vào thư viện, giữ nguyên mọi thứ đang có. */
+function addFromFile() {
+  const box = h('div', { role: 'group', 'aria-label': 'Các bài trong file' });
+  // Không giới hạn loại file: vài máy Android làm mờ file .json tải từ ứng dụng khác.
+  const file = h('input', { type: 'file', id: 's-add', onchange: async () => {
+    const f = file.files[0];
+    if (!f) return;
+    try { choose(store.readLessons(await f.text(), newId)); }
+    catch (e) { box.replaceChildren(h('p', { class: 'no', role: 'status' }, e instanceof SyntaxError ? 'File không đọc được. Hãy chọn file .json tải từ Đọc Hán.' : e.message)); }
+    finally { file.value = ''; }
+  } });
+  function choose(list) {
+    if (!list.length) return box.replaceChildren(h('p', { role: 'status' }, 'File này không có bài nào.'));
+    const have = new Set([...state.lessons.values()].map(store.signature));
+    const rows = list.map((l, i) => {
+      const dup = have.has(store.signature(l)), info = [l.kind === 'song' ? 'Bài hát' : 'Bài đọc', l.lang === 'yue' ? 'tiếng Quảng' : 'tiếng Phổ thông', `${l.sentences.length} câu`, l.sentences.some(s => s.start !== null) && 'có karaoke', dup && 'đã có trong thư viện'].filter(Boolean).join(' · ');
+      const tick = h('input', { type: 'checkbox', id: 'add-' + i, checked: !dup, onchange: count });
+      return { l, tick, el: h('label', { class: 'check', for: 'add-' + i }, tick, h('span', {}, h('b', { lang: 'zh' }, l.title), h('div', { class: 'hint' }, info))) };
+    });
+    const add = h('button', { class: 'primary', onclick: save });
+    function count() { const n = rows.filter(r => r.tick.checked).length; add.textContent = n ? `Thêm ${n} bài` : 'Chọn bài để thêm'; add.disabled = !n; }
+    async function save() {
+      const picked = rows.filter(r => r.tick.checked).map(r => r.l);
+      add.disabled = true;
+      try { await store.addLessons(picked); }
+      catch (e) { console.error(e); count(); return toast('Trình duyệt không lưu được, có thể do hết chỗ trống. Chưa bài nào được thêm.'); }
+      const noYue = picked.some(l => l.lang === 'yue') && !await loadYue().then(() => true, () => false);
+      box.replaceChildren(h('p', { role: 'status' }, `Đã thêm ${picked.length} bài.` + (noYue ? ' Chưa tải được từ điển tiếng Quảng, kiểm tra mạng rồi tải lại trang.' : '')),
+        h('ul', {}, picked.map(l => h('li', {}, h('a', { href: `#/read/${l.id}`, lang: 'zh' }, l.title)))));
+      toast(`Đã thêm ${picked.length} bài.`, 'Hoàn tác', async () => { for (const l of picked) await store.trashLesson(l.id); box.replaceChildren(); toast('Đã chuyển các bài vừa thêm vào thùng rác.'); });
+    }
+    count();
+    box.replaceChildren(h('p', {}, 'Chọn bài muốn thêm:'), ...rows.map(r => r.el), h('div', { class: 'row' }, add, h('button', { onclick: () => box.replaceChildren() }, 'Hủy')));
+  }
+  return h('div', { class: 'field' }, h('label', { for: 's-add' }, 'Thêm bài từ file'), file, h('p', { class: 'hint' }, 'Lấy một vài bài trong file sao lưu. Bài, từ vựng và tiến độ đang có được giữ nguyên.'), box);
+}
+
 export function settings(part) {
   const options = o => o.map(([v, t]) => h('option', { value: v }, t));
   const sel = (id, name, key, opts, { num, then, hint } = {}) => {
@@ -219,7 +256,8 @@ export function settings(part) {
       h('label', {}, 'Bạn đã biết sẵn nhiều từ?'), h('div', { class: 'row', style: 'flex-wrap:nowrap' }, level, h('button', { onclick: bulk }, 'Đánh dấu đã thuộc')),
       n > 0 && h('div', { class: 'field', style: 'margin-top:1rem' }, h('label', {}, 'Tách từ tùy chỉnh'), h('button', { onclick: async () => { await store.saveSettings({ custom: {}, split: [] }); applyCustom(); settings(); toast('Đã trở về cách tách từ mặc định.'); } }, `Bỏ ${n} tùy chỉnh`))),
     h('section', { class: 'card' }, h('h2', {}, 'Sao lưu'), h('p', {}, 'Bài và từ vựng chỉ nằm trong trình duyệt này. Tải bản sao lưu để giữ an toàn hoặc chuyển sang máy khác.'),
-      h('p', {}, h('button', { class: 'primary', onclick: async () => { await backup(); settings(); } }, 'Tải bản sao lưu'), S().lastBackup ? h('span', { class: 'hint' }, ` Lần gần nhất: ${ago(S().lastBackup)}`) : ''), h('label', { for: 's-file' }, 'Khôi phục từ file'), file),
+      h('p', {}, h('button', { class: 'primary', onclick: async () => { await backup(); settings(); } }, 'Tải bản sao lưu'), S().lastBackup ? h('span', { class: 'hint' }, ` Lần gần nhất: ${ago(S().lastBackup)}`) : ''), addFromFile(),
+      h('div', { class: 'field' }, h('label', { for: 's-file' }, 'Khôi phục toàn bộ từ file'), file, h('p', { class: 'hint' }, 'Thay hết bài, từ vựng và tiến độ đang có bằng nội dung trong file.'))),
     h('details', {}, h('summary', {}, 'Nguồn dữ liệu và giấy phép'), h('ul', { class: 'hint' }, [
       'Từ điển Trung–Việt: CVDICT, CC-CEDICT (CC BY-SA 4.0). Nghĩa phần lớn do AI dịch nên đôi khi chưa chuẩn.',
       'Tiếng Quảng: rime-cantonese (CC BY 4.0), CC-Canto và CC-CEDICT Cantonese Readings (CC BY-SA 3.0).',
