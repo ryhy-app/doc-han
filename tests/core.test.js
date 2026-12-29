@@ -102,3 +102,9 @@ test('mọi câu hỏi có các lựa chọn khác nhau, đúng một đáp án'
     }
   }
 });
+
+test('lời dẫn 我说：“…” không bị hiểu là tên người nói', () => {
+  const t = '我问AI：“吃什么？”\n它说：“吃鱼。”\n我说：“太贵了。”';
+  assert.deepEqual(parseText(t).map(x => [x.speaker, x.text]), t.split('\n').map(x => ['', x]));
+  assert.deepEqual(parseText('小明：“你好。”\n小红：“你好啊。”').map(x => x.speaker), ['小明', '小红']);
+});

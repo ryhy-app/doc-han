@@ -67,7 +67,7 @@ Chạy test: `node --test`
 - `data/explore.txt`: mỗi bài ghi nguồn ở dòng `src` và `url`.
   - `du`: nguyên văn từ [Du Chinese, That's Mandarin, GoEast Mandarin](https://duchinese.net/l/oer), **CC BY-NC-SA 4.0**, đã tách câu và thêm bản dịch tiếng Việt (cùng giấy phép). Không dùng để kinh doanh.
   - `voa`: rút gọn từ bài do VOA tự làm (phạm vi công cộng). `gv`: rút gọn từ [Global Voices](https://zht.globalvoices.org/), CC BY 3.0.
-  - `goc`: bài mới, chỉ lấy dữ kiện từ The Reporter và Trung tâm Thông tin Môi trường Đài Loan. Hai nơi này cấm sửa đổi (CC BY-NC-ND) nên không chép, rút gọn hay dịch bài của họ.
+  - `goc`: bài tự viết. Bài có `ref` chỉ lấy dữ kiện từ The Reporter và Trung tâm Thông tin Môi trường Đài Loan. Hai nơi này cấm sửa đổi (CC BY-NC-ND) nên không chép, rút gọn hay dịch bài của họ.
 
 - [CVDICT](https://github.com/ph0ngp/CVDICT) (Phong Phan) và [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0. `data/dict.txt`, `data/dict-en.txt` là bản đã chỉnh sửa, cùng giấy phép.
 - `data/dict-yue.txt`: [rime-cantonese](https://github.com/rime/rime-cantonese) (CC BY 4.0), [CC-Canto](https://cantonese.org/) và CC-CEDICT Cantonese Readings (CC BY-SA 3.0), đã gộp và chỉnh sửa.

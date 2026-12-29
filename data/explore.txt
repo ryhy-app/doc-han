@@ -1,5 +1,5 @@
 # Bài của mục Khám phá. Mỗi bài mở bằng "=== mã", rồi các dòng "khóa: giá trị", rồi mỗi câu một dòng "中文 | bản dịch".
-# src: du = Du Chinese và đối tác, nguyên văn, CC BY-NC-SA 4.0 (gồm cả bản dịch) · voa = rút gọn từ VOA · gv = rút gọn từ Global Voices, CC BY 3.0 · goc = tự viết, ref là nơi lấy dữ kiện.
+# src: du = Du Chinese và đối tác, nguyên văn, CC BY-NC-SA 4.0 (gồm cả bản dịch) · voa = rút gọn từ VOA · gv = rút gọn từ Global Voices, CC BY 3.0 · goc = tự viết, ref là nơi lấy dữ kiện (không có ref: truyện tự nghĩ ra).
 
 === du-437
 title: 你怎么过圣诞节？ (Đón Giáng sinh thế nào?)
@@ -487,3 +487,182 @@ date: 2026
 有些人已经决定搬到澳大利亚去工作或者学习。 | Có người đã quyết định chuyển sang Úc làm việc hoặc học tập.
 也有很多人想留下来，因为他们的家人、音乐和习惯都在这里。 | Cũng có nhiều người muốn ở lại, vì gia đình, âm nhạc và nếp sống của họ đều ở đây.
 如果有一天土地不见了，家还在吗？ | Nếu một ngày đất không còn nữa, liệu nhà có còn không?
+
+=== de-mao
+title: 我的猫会开门 (Mèo của tôi biết mở cửa)
+topic: Đời sống
+src: goc
+我家有一只猫。 | Nhà tôi có một con mèo.
+它很小，也很好看。 | Nó rất nhỏ, cũng rất xinh.
+白天我去上班，它在家睡觉。 | Ban ngày tôi đi làm, nó ở nhà ngủ.
+晚上我想睡觉，它不想睡。 | Buổi tối tôi muốn ngủ, nó không muốn ngủ.
+昨天晚上，我关了门。 | Tối qua, tôi đóng cửa lại.
+半个小时后，门开了。 | Nửa tiếng sau, cửa mở ra.
+我问：“谁？” | Tôi hỏi: "Ai đấy?"
+没有人说话。 | Không có ai trả lời.
+我起床一看，是我的猫！ | Tôi dậy nhìn, thì ra là con mèo của tôi!
+它会开门了。 | Nó biết mở cửa rồi.
+现在，我的房间也是它的房间。 | Bây giờ, phòng của tôi cũng là phòng của nó.
+
+=== de-nar
+title: 你到底在哪儿？ (Rốt cuộc cậu ở đâu?)
+topic: Đời sống
+src: goc
+小雨：你在哪儿？ | Cậu ở đâu?
+大明：我在咖啡店。 | Tớ ở quán cà phê.
+小雨：我也在咖啡店，我没看见你。 | Tớ cũng ở quán cà phê, tớ không thấy cậu.
+大明：我也没看见你。 | Tớ cũng không thấy cậu.
+小雨：你穿什么衣服？ | Cậu mặc quần áo gì?
+大明：我穿白衣服。 | Tớ mặc áo trắng.
+小雨：这儿没有人穿白衣服。 | Ở đây không có ai mặc áo trắng.
+大明：你在车站的东边吗？ | Cậu ở phía đông nhà ga à?
+小雨：不是，我在西边。 | Không, tớ ở phía tây.
+大明：我在东边！这儿也有一个咖啡店！ | Tớ ở phía đông! Ở đây cũng có một quán cà phê!
+小雨：好，我去找你。 | Được, tớ đi tìm cậu.
+大明：我到西边了，你在哪儿？ | Tớ đến phía tây rồi, cậu ở đâu?
+小雨：我在东边！ | Tớ đang ở phía đông!
+
+=== de-dian
+title: 手机没电了 (Điện thoại hết pin)
+topic: Công nghệ
+src: goc
+今天早上，我的手机没电了。 | Sáng nay điện thoại của tôi hết pin.
+我不知道现在几点。 | Tôi không biết bây giờ là mấy giờ.
+我不能听歌，也不能上网。 | Tôi không thể nghe nhạc, cũng không thể lên mạng.
+在车上，我看了看外边。 | Trên xe, tôi nhìn ra bên ngoài.
+外边有很多树和花。 | Bên ngoài có nhiều cây và hoa.
+一个孩子对我笑，我也对他笑。 | Một đứa bé cười với tôi, tôi cũng cười với nó.
+我每天都坐这个车，但是没看过这些。 | Ngày nào tôi cũng đi chuyến xe này, nhưng chưa từng ngắm những thứ này.
+上班的时候，朋友问我：“你今天很高兴，有什么好事？” | Lúc đi làm, bạn tôi hỏi: "Hôm nay cậu vui thế, có chuyện gì hay à?"
+我说：“没什么，我的手机没电了。” | Tôi nói: "Không có gì, điện thoại của tớ hết pin."
+
+=== de-nainai
+title: 奶奶的电话 (Cuộc gọi của bà)
+topic: Con người
+src: goc
+奶奶今年七十八岁。 | Bà năm nay bảy mươi tám tuổi.
+我在北京工作，她在老家。 | Tôi làm việc ở Bắc Kinh, bà ở quê.
+上个星期，她学会了用手机打视频电话。 | Tuần trước, bà học được cách gọi video bằng điện thoại.
+现在她每天都给我打电话。 | Bây giờ ngày nào bà cũng gọi cho tôi.
+她问：“你在吃饭吗？” | Bà hỏi: "Cháu đang ăn cơm à?"
+我说：“在吃。” | Tôi nói: "Cháu đang ăn."
+她说：“我看看你吃什么。” | Bà nói: "Để bà xem cháu ăn gì nào."
+我的晚饭只有一个面包。 | Bữa tối của tôi chỉ có một cái bánh mì.
+奶奶看了，很不高兴。 | Bà nhìn thấy, rất không vui.
+今天，我家门口有一个大箱子，是奶奶寄来的。 | Hôm nay, trước cửa nhà tôi có một cái thùng to, là bà gửi đến.
+里边都是奶奶做的菜。 | Bên trong toàn là món bà nấu.
+
+=== de-xiuxi
+title: 星期天我很忙 (Chủ nhật tôi rất bận)
+topic: Đời sống
+src: goc
+星期天，朋友问我：“你今天忙吗？” | Chủ nhật, bạn hỏi tôi: "Hôm nay cậu có bận không?"
+我说：“很忙。” | Tôi nói: "Bận lắm."
+上午，我在床上看手机。 | Buổi sáng, tôi nằm trên giường xem điện thoại.
+中午，我在床上吃饭。 | Buổi trưa, tôi ăn cơm trên giường.
+下午，我睡觉了。 | Buổi chiều, tôi đi ngủ.
+晚上，我看了三个电影。 | Buổi tối, tôi xem ba bộ phim.
+朋友又问：“你忙什么？” | Bạn lại hỏi: "Cậu bận gì?"
+我说：“我忙着休息。” | Tôi nói: "Tớ bận nghỉ ngơi."
+他说：“我也想这么忙！” | Cậu ấy nói: "Tớ cũng muốn bận như thế!"
+
+=== de-kafei
+title: 她每天买两杯咖啡 (Ngày nào cô ấy cũng mua hai cốc cà phê)
+topic: Con người
+src: goc
+我在一家咖啡店工作。 | Tôi làm việc ở một quán cà phê.
+每天早上八点，都有一个女人来买两杯咖啡。 | Tám giờ sáng mỗi ngày, đều có một người phụ nữ đến mua hai cốc cà phê.
+一杯热的，一杯冰的。 | Một cốc nóng, một cốc đá.
+我想，热的是她的，冰的是她男朋友的。 | Tôi nghĩ, cốc nóng là của cô ấy, cốc đá là của bạn trai cô ấy.
+今天我问她：“你男朋友喜欢喝冰的吗？” | Hôm nay tôi hỏi cô ấy: "Bạn trai chị thích uống đá à?"
+她笑了，说：“我没有男朋友。” | Cô ấy cười, nói: "Tôi không có bạn trai."
+“两杯都是我的。” | "Cả hai cốc đều là của tôi."
+“上午很忙，我喝一杯；下午更忙，我再喝一杯。” | "Buổi sáng bận, tôi uống một cốc; buổi chiều bận hơn, tôi lại uống một cốc nữa."
+
+=== de-ai
+title: 我问AI今天吃什么 (Tôi hỏi AI hôm nay ăn gì)
+topic: Công nghệ
+src: goc
+每天中午，我都不知道吃什么。 | Trưa nào tôi cũng không biết ăn gì.
+今天我问AI：“我吃什么好？” | Hôm nay tôi hỏi AI: "Tôi nên ăn gì đây?"
+它说：“你可以吃米饭和青菜，这样对身体好。” | Nó nói: "Bạn có thể ăn cơm với rau xanh, như vậy tốt cho sức khỏe."
+我说：“我不喜欢吃青菜。” | Tôi nói: "Tôi không thích ăn rau."
+它说：“那你可以吃鱼。” | Nó nói: "Vậy bạn có thể ăn cá."
+我说：“鱼太贵了。” | Tôi nói: "Cá đắt quá."
+它说：“你可以自己做面条，很快，也很便宜。” | Nó nói: "Bạn có thể tự nấu mì, rất nhanh, cũng rất rẻ."
+我说：“我不会做饭。” | Tôi nói: "Tôi không biết nấu ăn."
+我们说了三十分钟，快要上班了。 | Chúng tôi nói chuyện ba mươi phút, sắp đến giờ làm rồi.
+我去楼下买了一个面包，昨天我吃的也是面包。 | Tôi xuống dưới nhà mua một cái bánh mì, hôm qua tôi cũng ăn bánh mì.
+
+=== de-cuoxiaoxi
+title: 发错了！ (Gửi nhầm rồi!)
+topic: Mạng xã hội
+src: goc
+星期五下午，我觉得非常累。 | Chiều thứ sáu, tôi thấy vô cùng mệt.
+我用手机给好朋友发了一句话：“我不想上班，我想回家睡觉！” | Tôi dùng điện thoại nhắn cho bạn thân một câu: "Tớ không muốn đi làm, tớ muốn về nhà ngủ!"
+过了一分钟，我看了看手机。 | Một phút sau, tôi nhìn điện thoại.
+啊！我发给经理了！ | Á! Tôi gửi cho quản lý mất rồi!
+我不知道说什么好。 | Tôi không biết nói gì cho phải.
+这时候，经理回我了。 | Đúng lúc ấy, quản lý trả lời tin nhắn của tôi.
+他说：“我也是。” | Anh ấy nói: "Tôi cũng thế."
+他还对大家说：“今天可以早一点儿走。” | Anh ấy còn nói với mọi người: "Hôm nay có thể về sớm một chút."
+大家都很高兴，但是没有人知道为什么。 | Mọi người đều rất vui, nhưng không ai biết vì sao.
+
+=== de-huoguo
+title: 一个人吃火锅 (Ăn lẩu một mình)
+topic: Ẩm thực
+src: goc
+我没有一个人吃过火锅。 | Tôi chưa từng ăn lẩu một mình.
+昨天是我的生日，但是朋友们都没有时间。 | Hôm qua là sinh nhật tôi, nhưng bạn bè đều không có thời gian.
+所以我自己去吃火锅了。 | Vì vậy tôi tự đi ăn lẩu.
+服务员问我：“您几位？” | Nhân viên hỏi tôi: "Quý khách đi mấy người ạ?"
+我小声说：“一位。” | Tôi nói nhỏ: "Một người."
+她笑了笑，请我坐在小桌子旁边。 | Chị ấy mỉm cười, mời tôi ngồi bên một chiếc bàn nhỏ.
+桌子对面坐着一只很大的玩具熊！ | Phía đối diện bàn có một chú gấu bông rất to đang ngồi!
+她说：“它可以和你一起吃。” | Chị ấy nói: "Bạn này có thể ăn cùng bạn."
+我点了羊肉、鸡蛋和很多菜，都是我最喜欢的。 | Tôi gọi thịt cừu, trứng và rất nhiều rau, toàn món tôi thích nhất.
+一个人吃火锅，也很高兴。 | Ăn lẩu một mình, cũng rất vui.
+
+=== de-paobu
+title: 跑步第一天 (Ngày đầu chạy bộ)
+topic: Sức khỏe
+src: goc
+医生说我应该多运动。 | Bác sĩ nói tôi nên vận động nhiều hơn.
+所以我买了新的运动鞋，还买了运动手表。 | Vì vậy tôi mua giày thể thao mới, còn mua cả đồng hồ thể thao.
+今天早上六点，我开始跑步。 | Sáu giờ sáng nay, tôi bắt đầu chạy bộ.
+刚跑了五分钟，我就累了。 | Mới chạy được năm phút, tôi đã mệt rồi.
+一位老爷爷跑到我旁边，他跑得比我快多了。 | Một ông cụ chạy đến bên cạnh tôi, ông chạy nhanh hơn tôi nhiều.
+他对我说：“年轻人，慢慢来！” | Ông nói với tôi: "Cháu ơi, cứ từ từ!"
+我问他：“您每天都跑吗？” | Tôi hỏi ông: "Ngày nào ông cũng chạy ạ?"
+他说：“对，我跑了三十年了。” | Ông nói: "Đúng, ông chạy ba mươi năm rồi."
+回家的路上，我看了看手表：今天我跑了八百米。 | Trên đường về nhà, tôi nhìn đồng hồ: hôm nay tôi chạy được 800 mét.
+没关系，明天我还来。 | Không sao, ngày mai tôi lại đến.
+
+=== de-linju
+title: 我不认识的邻居 (Người hàng xóm tôi không quen)
+topic: Con người
+src: goc
+我在这儿住了一年了，但是不认识我的邻居。 | Tôi sống ở đây một năm rồi, nhưng không quen hàng xóm của mình.
+我只知道，他每天晚上都唱歌，唱得不太好听。 | Tôi chỉ biết tối nào người đó cũng hát, mà hát không hay lắm.
+上个星期，他没有唱歌。 | Tuần trước, người đó không hát.
+第一天，我很高兴，因为可以早点儿睡觉。 | Ngày đầu, tôi rất vui, vì có thể ngủ sớm một chút.
+第三天，我想：他怎么了？ | Ngày thứ ba, tôi nghĩ: người đó làm sao thế nhỉ?
+我买了一些水果，去他家看他。 | Tôi mua ít hoa quả, sang nhà thăm người đó.
+开门的是一个年轻人，他生病了，不能说话。 | Người mở cửa là một chàng trai trẻ, cậu ấy bị ốm, không nói được.
+他在手机上写：“谢谢你！我唱歌的声音是不是太大了？” | Cậu ấy viết trên điện thoại: "Cảm ơn bạn! Tiếng mình hát có to quá không?"
+我笑着说：“没关系，你快点儿好起来吧。” | Tôi cười nói: "Không sao, cậu mau khỏe lại nhé."
+现在，我们是好朋友，每个星期天都一起唱歌。 | Bây giờ chúng tôi là bạn tốt, Chủ nhật nào cũng hát cùng nhau.
+
+=== de-yusan
+title: 两把伞 (Hai chiếc ô)
+topic: Đời sống
+src: goc
+昨天下大雨，我没带伞。 | Hôm qua mưa to, tôi không mang ô.
+在车上，一个女孩儿看了看我。 | Trên xe, một cô gái nhìn tôi.
+她说：“我有两把伞，这把送给你。” | Cô ấy nói: "Mình có hai cái ô, cái này tặng bạn."
+我说：“谢谢！我怎么还给你呢？” | Tôi nói: "Cảm ơn! Mình trả lại bạn thế nào đây?"
+她说：“没关系，我家里还有很多。” | Cô ấy nói: "Không sao, nhà mình còn nhiều lắm."
+今天还在下雨，我有两把伞。 | Hôm nay trời vẫn mưa, tôi có hai cái ô.
+在车站，一个学生站在门口，看着外面的雨。 | Ở nhà ga, một bạn học sinh đứng ở cửa, nhìn mưa bên ngoài.
+我走过去说：“这个送给你！” | Tôi đi tới nói: "Cái này tặng em!"
+他很高兴，我也很高兴。 | Em ấy rất vui, tôi cũng rất vui.

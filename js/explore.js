@@ -9,7 +9,7 @@ const SRC = {
   du: { name: 'Du Chinese', kind: 'Nguyên văn', note: m => `Nguyên văn của ${m.by}, đã tách câu và thêm bản dịch tiếng Việt do AI làm. Không dùng để kinh doanh; bản sửa đổi phải giữ cùng giấy phép.`, license: CC },
   voa: { name: 'VOA', kind: 'Rút gọn', note: () => 'Theo tin của VOA tiếng Trung (美国之音). AI rút gọn, viết lại theo cấp HSK và dịch.' },
   gv: { name: 'Global Voices', kind: 'Rút gọn', note: m => `Theo bài của ${m.by} trên Global Voices. AI rút gọn, viết lại theo cấp HSK và dịch.`, license: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/deed.vi' } },
-  goc: { name: 'Bài tự viết', kind: 'Tự viết', note: m => `Bài mới do AI viết và dịch, dựa trên dữ kiện trong bài của ${m.ref}. Không phải bản dịch hay bản rút gọn của bài đó.` },
+  goc: { name: 'Bài tự viết', kind: 'Tự viết', note: m => (m.ref ? `Bài mới do AI viết và dịch, dựa trên dữ kiện trong bài của ${m.ref}. Không phải bản dịch hay bản rút gọn của bài đó.` : 'Truyện ngắn do AI viết và dịch.') },
 };
 
 let loading;
@@ -19,7 +19,7 @@ const link = (url, text) => (/^https:\/\//.test(url || '') ? h('a', { href: url,
 /** Dòng ghi nguồn, giấy phép; đi theo bài khi đã vào thư viện. */
 export function sourceNote(m) {
   const s = SRC[m?.src];
-  return s ? h('p', { class: 'hint source' }, s.note(m), m.date && ` (${m.date})`, ' ', link(m.url, 'Đọc bài gốc'), s.license && [' · ', link(s.license.url, s.license.name)]) : '';
+  return s ? h('p', { class: 'hint source' }, s.note(m), m.date && ` (${m.date})`, m.url && [' ', link(m.url, 'Đọc bài gốc')], s.license && [' · ', link(s.license.url, s.license.name)]) : '';
 }
 
 const added = id => [...state.lessons.values()].find(l => l.source?.id === id);

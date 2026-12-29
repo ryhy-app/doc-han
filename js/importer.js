@@ -30,9 +30,12 @@ function splitSentences(s) {
 
 const LABEL = /^([\p{L}\p{N}][\p{L}\p{N} ·]{0,11})\s*[:：]\s*(?=\S)/u;
 
+/** Lời dẫn truyện như 我说：“…” hay 他问妈妈：“…”, không phải tên người nói. */
+const NARRATION = /^[^:：]*[说問问説說道答喊叫写寫想][^:：]*[:：]\s*[“"「『]/u;
+
 /** Chỉ coi "X:" là người nói khi nhãn là chữ cái đơn, tên đã biết (names), hoặc phần lớn các dòng đều có nhãn. */
 function takeSpeakers(rows, names) {
-  const labels = rows.map(r => r.text.match(LABEL)?.[1].trim());
+  const labels = rows.map(r => { const l = r.text.match(LABEL)?.[1].trim(); return l && !names.includes(l) && NARRATION.test(r.text) ? undefined : l; });
   const n = labels.filter(Boolean).length;
   const dialogue = n >= 2 && n / rows.length >= 0.5;
   rows.forEach((r, i) => {
