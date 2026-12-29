@@ -166,3 +166,13 @@ export function toText(sentences) {
 
 /** Có vẻ là tiếng Quảng viết theo khẩu ngữ không. */
 export const looksYue = text => (text.match(/[嘅喺咗佢哋嘢冇嗰啲唔咁嚟睇攞喇噉]/g) || []).length >= 3;
+
+/** Đọc data/explore.txt → [{ id, title, topic, src, by, ref, url, date, sentences }] */
+export function parseExplore(text) {
+  return text.replace(/\r/g, '').split(/^=== /m).slice(1).map(part => {
+    const [id, ...rest] = part.trim().split('\n'), m = { id: id.trim() };
+    let i = 0;
+    for (let k; i < rest.length && (k = rest[i].match(/^(title|topic|src|by|ref|url|date): (.+)$/)); i++) m[k[1]] = k[2].trim();
+    return { ...m, sentences: parseText(rest.slice(i).join('\n')) };
+  });
+}

@@ -7,7 +7,7 @@ import { h, S, view, toast, pct, ago, page, PAGE, dueWords, levelText, zhLang, b
 import { parseText } from './importer.js';
 import { SAMPLE_YUE } from './sample.js';
 
-const newButtons = () => h('div', { class: 'row new' }, h('a', { class: 'btn primary', href: '#/new' }, 'Nạp bài'), h('a', { class: 'btn primary song', href: '#/song' }, '♪ Nạp bài hát'));
+const newButtons = () => h('div', { class: 'row new' }, h('a', { class: 'btn', href: '#/explore' }, 'Khám phá'), h('a', { class: 'btn primary', href: '#/new' }, 'Nạp bài'), h('a', { class: 'btn primary song', href: '#/song' }, '♪ Nạp bài hát'));
 const kindOf = l => (l.kind === 'song' ? 'song' : l.lang === 'yue' ? 'yue' : 'text');
 const cover = l => h('div', { class: `cover ${kindOf(l)}`, lang: zhLang(l.lang), 'aria-hidden': 'true' }, (l.title.match(/\p{Script=Han}/gu) || l.sentences[0]?.text.match(/\p{Script=Han}/gu) || ['文']).slice(0, 2).join(''));
 
@@ -39,7 +39,7 @@ function today() {
       due ? h('a', { class: 'btn primary', href: '#/quiz' }, 'Ôn ngay') : h('a', { class: 'btn', href: '#/review' }, 'Ôn thêm theo bài')),
     last ? h('div', { class: 'card' }, h('h2', {}, 'Đọc tiếp'),
       h('p', { class: 'clip', lang: zhLang(last.lang) }, last.title, pages > 1 && h('span', { class: 'hint' }, ` · trang ${last.page + 1}/${pages}`)), h('a', { class: 'btn primary', href: `#/read/${last.id}` }, 'Mở bài'))
-      : h('div', { class: 'card' }, h('h2', {}, 'Bắt đầu'), h('p', {}, 'Mở một bài mẫu bên dưới, hoặc nạp bài của bạn.')));
+      : h('div', { class: 'card' }, h('h2', {}, 'Bắt đầu'), h('p', {}, 'Chọn bài có sẵn theo cấp HSK, hoặc nạp bài của bạn.'), h('a', { class: 'btn primary', href: '#/explore' }, 'Khám phá')));
 }
 
 const trashLink = () => state.trash.size > 0 && h('p', { style: 'margin-top:1rem' }, h('a', { href: '#/trash' }, `Thùng rác (${state.trash.size})`));

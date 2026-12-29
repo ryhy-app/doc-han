@@ -6,6 +6,7 @@ import { parseText } from './importer.js';
 import { SAMPLES } from './sample.js';
 import { h, S, view, page, toast, clearToast, refreshDue, applyCustom, applyVoices, applyTheme, newId, loadMain, loadHanViet, loadClips, loadYue, keepOffline } from './ui.js';
 import { library, trash, journal } from './home.js';
+import { explore } from './explore.js';
 import { editor } from './editor.js';
 import { reader } from './reader.js';
 import { review, quiz, drill, sync } from './practice.js';
@@ -13,7 +14,7 @@ import { dictation } from './dictation.js';
 import { words, settings } from './more.js';
 
 const PAGES = {
-  '': library, trash, journal, new: () => editor(), song: () => editor(null, 'song'), edit: editor, read: reader, drill, write: dictation, sync, review, quiz, words, settings,
+  '': library, explore, trash, journal, new: () => editor(), song: () => editor(null, 'song'), edit: editor, read: reader, drill, write: dictation, sync, review, quiz, words, settings,
 };
 const TAB = { review: 'review', quiz: 'review', words: 'words', journal: 'journal', settings: 'settings' };
 

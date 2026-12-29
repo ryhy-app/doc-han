@@ -79,6 +79,9 @@ label { display: block; font-weight: 600; margin-bottom: .3rem; }
 .spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); }
 .num { font-size: 1.7rem; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .filters { display: grid; grid-template-columns: 1fr 12rem 11rem; gap: .5rem; }
+.filters.even { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson details { margin-top: .3rem; }
+.source { margin: .8rem 0; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; margin-bottom: 1rem; }
 .check input { width: 20px; min-height: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--accent); flex: none; }
@@ -290,7 +293,7 @@ td select { min-width: 8rem; }
   .top nav a { position: relative; flex-direction: column; gap: .1rem; padding: .4rem 0; font-size: .75rem; border-radius: 0; }
   .top nav a[aria-current] { background: none; }
   .top nav .count { position: absolute; top: .15rem; left: calc(50% + 6px); font-size: .7rem; padding: 0 .35rem; }
-  .today, .filters, .duo { grid-template-columns: 1fr 1fr; }
+  .today, .filters, .filters.even, .duo { grid-template-columns: 1fr 1fr; }
   .today > :first-child, .filters > :first-child { grid-column: 1 / -1; }
   .lesson { grid-template-columns: 52px minmax(0, 1fr) auto; }
   .lesson .acts > * { padding-inline: .5rem; white-space: nowrap; }

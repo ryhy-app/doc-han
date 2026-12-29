@@ -4,6 +4,7 @@ import { state } from './store.js';
 import * as dict from './dict.js';
 import * as study from './study.js';
 import * as media from './media.js';
+import { sourceNote } from './explore.js';
 import * as ai from './analysis.js';
 import { ask, aiName, getKey } from './llm.js';
 import { units, unitAt } from './align.js';
@@ -659,7 +660,7 @@ export function reader(id, jump) {
   root.append(h('div', {},
     h('div', { class: 'head', style: 'margin-bottom:.3rem' }, h('h1', { lang: zl }, l.title), h('div', { class: 'row' }, h('a', { class: 'btn', href: `#/drill/${id}` }, 'Luyện nghe nói'), h('a', { class: 'btn', href: `#/write/${id}` }, 'Chép chính tả'), l.youtube && h('a', { class: 'btn', href: `#/sync/${id}` }, l.sentences[0].start === null ? 'Tự khớp với video' : 'Khớp lại lời'), h('a', { class: 'btn', href: `#/edit/${id}` }, 'Sửa bài'))),
     stats, tools, aiBox, legend, lines, pager,
-    h('div', { class: 'card row' }, h('a', { class: 'btn primary', href: `#/quiz/${id}` }, 'Ôn từ trong bài'), h('button', { onclick: addSuggested }, 'Thêm 10 từ mới nên học'), pageBtn, h('button', { onclick: () => restKnown() }, 'Mọi từ còn lại đã thuộc')), nextBox()), h('div', { class: 'side' }, videoBox, panel));
+    h('div', { class: 'card row' }, h('a', { class: 'btn primary', href: `#/quiz/${id}` }, 'Ôn từ trong bài'), h('button', { onclick: addSuggested }, 'Thêm 10 từ mới nên học'), pageBtn, h('button', { onclick: () => restKnown() }, 'Mọi từ còn lại đã thuộc')), sourceNote(l.source), nextBox()), h('div', { class: 'side' }, videoBox, panel));
   view.replaceChildren(root);
 
   if (l.youtube) {

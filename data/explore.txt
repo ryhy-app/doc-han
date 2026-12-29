@@ -1,0 +1,489 @@
+# Bài của mục Khám phá. Mỗi bài mở bằng "=== mã", rồi các dòng "khóa: giá trị", rồi mỗi câu một dòng "中文 | bản dịch".
+# src: du = Du Chinese và đối tác, nguyên văn, CC BY-NC-SA 4.0 (gồm cả bản dịch) · voa = rút gọn từ VOA · gv = rút gọn từ Global Voices, CC BY 3.0 · goc = tự viết, ref là nơi lấy dữ kiện.
+
+=== du-437
+title: 你怎么过圣诞节？ (Đón Giáng sinh thế nào?)
+topic: Văn hóa
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/437.txt
+本：丽丽，圣诞节快到了，你怎么过圣诞节？ | Lệ Lệ, sắp đến Giáng sinh rồi, cậu đón Giáng sinh thế nào?
+丽丽：我和我男朋友一起去吃饭，看电影。 | Tớ với bạn trai cùng đi ăn, xem phim.
+本：你不和你爸爸妈妈一起过吗？ | Cậu không đón cùng bố mẹ à?
+丽丽：不和。 | Không.
+丽丽：在中国，我们喜欢和男朋友、女朋友一起过圣诞节，和爸爸妈妈一起过春节。 | Ở Trung Quốc, bọn tớ thích đón Giáng sinh cùng bạn trai, bạn gái, còn Tết thì đón cùng bố mẹ.
+丽丽：你呢？ | Còn cậu?
+丽丽：圣诞节回国吗？ | Giáng sinh có về nước không?
+本：不回。 | Không về.
+本：学校圣诞节不放假，新年也只放假一天，回不去。 | Trường không cho nghỉ Giáng sinh, năm mới cũng chỉ nghỉ một ngày, không về được.
+丽丽：也是。 | Cũng phải.
+丽丽：在中国，要快到春节的时候才能放长假。 | Ở Trung Quốc, phải gần đến Tết mới được nghỉ dài.
+
+=== du-e413
+title: 闪婚 (Cưới chớp nhoáng)
+topic: Đời sống
+src: du
+by: GoEast Mandarin
+url: https://static.duchinese.net/resources/lesson_texts/E413.txt
+丽丽：告诉你一个好消息，我姐姐今天订婚了，下个月要结婚了！ | Báo cho cậu một tin vui, hôm nay chị tớ đính hôn rồi, tháng sau là cưới!
+本：真的假的？ | Thật hay đùa thế?
+本：她和她的男朋友不是刚认识两个月吗？ | Chị ấy với bạn trai chẳng phải mới quen nhau hai tháng sao?
+本：两个月就结婚是不是太快了？ | Hai tháng đã cưới thì có nhanh quá không?
+丽丽：他们俩性格很像，有共同的兴趣。 | Hai người họ tính cách rất giống nhau, có chung sở thích.
+丽丽：在一起很快乐。 | Ở bên nhau rất vui.
+丽丽：应该没有问题。 | Chắc là không có vấn đề gì.
+本：你说得也对。 | Cậu nói cũng đúng.
+本：祝他们幸福！ | Chúc hai người hạnh phúc!
+丽丽：不过，如果是你，你能接受自己闪婚吗？ | Nhưng mà, nếu là cậu, cậu có chấp nhận cưới chớp nhoáng không?
+本：我不确定。 | Tớ không chắc.
+本：如果不太了解，我还是会有点担心。 | Nếu chưa hiểu nhau lắm thì tớ vẫn sẽ hơi lo.
+本：你呢？ | Còn cậu?
+丽丽：如果我真的找到了合适的人，可能也会闪婚吧。 | Nếu tớ thật sự tìm được người phù hợp, có khi tớ cũng cưới chớp nhoáng.
+
+=== du-e391
+title: 中国餐桌小贴士 (Mẹo nhỏ trên bàn ăn Trung Quốc)
+topic: Văn hóa
+src: du
+by: GoEast Mandarin
+url: https://static.duchinese.net/resources/lesson_texts/E391.txt
+刚来中国的时候，每次去中国朋友家做客，他们总是夹很多菜给我。 | Hồi mới đến Trung Quốc, mỗi lần đến nhà bạn người Trung Quốc chơi, họ luôn gắp rất nhiều thức ăn cho tôi.
+我不想让朋友不高兴，所以我都会努力吃完，结果回家以后就开始肚子疼。 | Tôi không muốn làm bạn buồn nên lần nào cũng cố ăn hết, kết quả là về nhà thì bắt đầu đau bụng.
+有的时候也会喝很多酒，闹了很多笑话。 | Có lúc còn uống rất nhiều rượu, gây ra không ít chuyện buồn cười.
+现在我已经想出了一些办法来解决这个问题。 | Bây giờ tôi đã nghĩ ra vài cách để giải quyết vấn đề này.
+第一，慢一点儿吃。 | Thứ nhất, ăn chậm một chút.
+如果不把盘子里的菜都吃完，朋友就不会一直加菜了。 | Nếu không ăn hết thức ăn trong đĩa thì bạn sẽ không gắp thêm mãi nữa.
+第二，多和朋友聊天儿，比如问他们菜名、做菜的方法等等。 | Thứ hai, trò chuyện với bạn nhiều hơn, ví dụ hỏi tên món, cách nấu, v.v.
+这不仅可以降低吃饭的速度，还可以多了解中国文化方面的知识。 | Việc này không chỉ làm mình ăn chậm lại mà còn giúp hiểu thêm về văn hóa Trung Quốc.
+第三，有时也给朋友加菜、倒酒。 | Thứ ba, thỉnh thoảng cũng gắp thức ăn, rót rượu cho bạn.
+有了这些办法，我不用为了吃饭而烦恼了，可以一边开心地吃着，一边跟朋友聊天了。 | Có những cách này, tôi không còn phiền lòng vì chuyện ăn uống nữa, có thể vừa vui vẻ ăn vừa trò chuyện với bạn.
+
+=== du-1074
+title: 这个粉丝不能吃 ("Fan" này không ăn được)
+topic: Mạng xã hội
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/1074.txt
+小乐：保罗，你看这是李子柒的视频。 | Paul, cậu xem này, đây là video của Lý Tử Thất.
+小乐：在她的视频里，生活很美好。 | Trong video của cô ấy, cuộc sống thật đẹp.
+小乐：她什么都会做，会做饭，会自己做衣服，会自己做家具。 | Cô ấy cái gì cũng biết làm: biết nấu ăn, biết tự may quần áo, biết tự đóng đồ gỗ.
+小乐：她还会种田，太能干了。 | Cô ấy còn biết làm ruộng, giỏi quá đi mất.
+小乐：只要她想做的，她都能学会。 | Chỉ cần là việc cô ấy muốn làm thì cô ấy đều học được.
+小乐：我太喜欢她了，我要做她的粉丝！ | Tớ thích cô ấy quá, tớ phải làm fan của cô ấy!
+小乐：她在中国的粉丝已经超过五千万了！ | Số fan của cô ấy ở Trung Quốc đã vượt 50 triệu rồi!
+小乐：她在国外也有很多粉丝呢！ | Ở nước ngoài cô ấy cũng có rất nhiều fan đấy!
+保罗：什么？ | Cái gì cơ?
+保罗：粉丝不是一种吃的东西吗？ | "Fěnsī" chẳng phải là một món ăn (miến) sao?
+小乐：不是！ | Không phải!
+小乐：这个“粉丝”不是我们吃的粉丝，是你特别喜欢哪个名人，你就是她或他的粉丝。 | "Fěnsī" này không phải miến mà mình ăn, mà là khi cậu đặc biệt thích một người nổi tiếng nào đó thì cậu là fan của người ấy.
+小乐：我特别喜欢李子柒，我就是她的粉丝。 | Tớ đặc biệt thích Lý Tử Thất, nên tớ là fan của cô ấy.
+保罗：让我看看她的视频。 | Cho tớ xem video của cô ấy với.
+保罗：哇！ | Oa!
+保罗：她真的太优秀了！ | Cô ấy đúng là quá xuất sắc!
+保罗：我也要成为她的粉丝。 | Tớ cũng muốn trở thành fan của cô ấy.
+小乐：对，我们还可以从她的视频里了解到一些中国文化和历史。 | Đúng rồi, từ video của cô ấy mình còn hiểu thêm được một số điều về văn hóa và lịch sử Trung Quốc.
+小乐：比如中国写毛笔字的纸是怎么做的，等等。 | Ví dụ như giấy để viết thư pháp của Trung Quốc được làm ra thế nào, v.v.
+保罗：那我们现在都是她的粉丝了！ | Vậy là bây giờ bọn mình đều là fan của cô ấy rồi!
+
+=== du-805
+title: 熊孩子 ("Đứa trẻ gấu")
+topic: Đời sống
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/805.txt
+小乐：今天在图书馆遇到一个熊孩子，真讨厌！ | Hôm nay ở thư viện tớ gặp một "đứa trẻ gấu", ghét thật!
+保罗：熊孩子？ | Đứa trẻ gấu?
+保罗：熊的孩子？ | Con của gấu á?
+保罗：熊不应该在动物园吗？ | Gấu chẳng phải nên ở trong sở thú sao?
+保罗：怎么会出现在图书馆？ | Sao lại xuất hiện ở thư viện được?
+小乐：不是熊的孩子。 | Không phải con của gấu.
+小乐：我们经常把那些“无法无天、没有礼貌、爱捣乱的孩子”称作“熊孩子”。 | Bọn tớ hay gọi những đứa trẻ "coi trời bằng vung, không lễ phép, thích quậy phá" là "đứa trẻ gấu".
+保罗：啊！ | À!
+保罗：原来如此！ | Thì ra là thế!
+保罗：吓了我一跳。 | Làm tớ giật cả mình.
+保罗：那个熊孩子做了什么让你这么生气？ | Đứa trẻ hư đó làm gì mà khiến cậu tức thế?
+小乐：他在图书馆里东跑西跑，站在桌子上大喊大叫，还把图书馆的书撕了。 | Nó chạy lung tung trong thư viện, đứng lên bàn la hét ầm ĩ, còn xé cả sách của thư viện.
+保罗：天啊！ | Trời ơi!
+保罗：真是个熊孩子！ | Đúng là một đứa trẻ hư!
+小乐：是啊！ | Đúng vậy!
+小乐：我看不下去，说了他几句。 | Tớ không chịu nổi nên nói nó mấy câu.
+小乐：结果，他的妈妈跑过来，反过来说我“他还只是个孩子，你不要多管闲事”。 | Kết quả là mẹ nó chạy tới, quay sang nói tớ: "Nó vẫn chỉ là trẻ con, cậu đừng có lo chuyện bao đồng".
+小乐：真是气死我了！ | Tức chết đi được!
+保罗：我看这不是孩子的问题，是家教有问题。 | Tớ thấy đây không phải vấn đề của đứa trẻ, mà là do gia đình dạy dỗ.
+小乐：你说得没错。 | Cậu nói không sai.
+小乐：真是“每一个熊孩子的背后，都站着熊父母”啊！ | Đúng là "đằng sau mỗi đứa trẻ gấu đều có một cặp bố mẹ gấu"!
+
+=== du-e141
+title: 出行的新选择 (Lựa chọn mới khi ra đường)
+topic: Đời sống
+src: du
+by: GoEast Mandarin
+url: https://static.duchinese.net/resources/lesson_texts/E141.txt
+在中国的一些大城市，堵车是人们面对的最大问题之一。 | Ở một số thành phố lớn của Trung Quốc, tắc đường là một trong những vấn đề lớn nhất mà mọi người phải đối mặt.
+有时你正着急出门，却可能要在路上等几个小时，一天的好心情都会被影响。 | Có lúc bạn đang vội ra ngoài nhưng lại có thể phải chờ mấy tiếng trên đường, tâm trạng vui vẻ cả ngày đều bị ảnh hưởng.
+不过，“共享单车”的出现解决了一些问题。 | Tuy nhiên, sự xuất hiện của "xe đạp chung" đã giải quyết được một số vấn đề.
+在今天的北京、上海等大城市，出行的人们除了坐地铁、公共汽车和出租车以外，还可以选择骑共享单车。 | Ở những thành phố lớn như Bắc Kinh, Thượng Hải ngày nay, ngoài tàu điện ngầm, xe buýt và taxi, người đi đường còn có thể chọn đi xe đạp chung.
+由于共享单车不但使用方便而且价格便宜，很快受到了人们的欢迎，成为了最热门的交通工具。 | Vì xe đạp chung vừa tiện vừa rẻ nên rất nhanh được mọi người ưa chuộng, trở thành phương tiện giao thông hot nhất.
+现在，几乎在大城市的任何一个角落都能看到共享单车的身影。 | Bây giờ, hầu như ở bất kỳ góc nào của thành phố lớn cũng có thể thấy bóng dáng xe đạp chung.
+只要你有一个智能手机，并且有支付宝或微信等应用，就可以轻松使用共享单车，然后骑着车去任何你想去的地方。 | Chỉ cần bạn có một chiếc điện thoại thông minh và có các ứng dụng như Alipay hoặc WeChat là có thể dễ dàng dùng xe đạp chung, rồi đạp đến bất cứ nơi nào bạn muốn.
+选择共享单车，你将不用再担心堵车。 | Chọn xe đạp chung, bạn sẽ không còn phải lo tắc đường nữa.
+此外，你还能锻炼身体，并且为环保做出贡献，何乐而不为呢？ | Ngoài ra, bạn còn có thể rèn luyện sức khỏe và góp phần bảo vệ môi trường, tội gì mà không làm?
+
+=== du-911
+title: 中国人爱吃火锅 (Người Trung Quốc thích ăn lẩu)
+topic: Ẩm thực
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/911.txt
+火锅是中国的特色美食。 | Lẩu là món ăn ngon đặc sắc của Trung Quốc.
+中国人对火锅有种特别的喜爱，早在古代的时候中国人就开始吃火锅了。 | Người Trung Quốc có một tình yêu đặc biệt với lẩu, ngay từ thời xưa người Trung Quốc đã bắt đầu ăn lẩu rồi.
+人们把羊肉、牛肉、蔬菜、菌菇等材料放入辣或者不辣的锅底里烧，然后加上调料一起吃。 | Người ta cho thịt cừu, thịt bò, rau, nấm và các nguyên liệu khác vào nồi nước lẩu cay hoặc không cay để nấu, rồi chấm gia vị ăn cùng.
+现在的火锅又分为北方火锅和南方火锅。 | Lẩu ngày nay lại chia thành lẩu miền Bắc và lẩu miền Nam.
+北方因为气候又冷又干，人们吃火锅主要吃肉，牛羊肉是北方火锅的主要食材，人们吃火锅的乐趣就在于大口吃肉的爽快之感；南方人吃火锅除了吃肉的火锅，还会吃海鲜火锅、鱼头火锅、菌菇火锅等。 | Vì khí hậu miền Bắc vừa lạnh vừa khô nên người ta ăn lẩu chủ yếu là ăn thịt; thịt bò, thịt cừu là nguyên liệu chính của lẩu miền Bắc, cái thú của ăn lẩu nằm ở cảm giác sảng khoái khi ăn thịt miếng lớn; còn người miền Nam ngoài lẩu thịt còn ăn lẩu hải sản, lẩu đầu cá, lẩu nấm, v.v.
+为什么中国人喜欢吃火锅呢，因为吃火锅的时候，亲朋好友围着热气腾腾的火锅，可以愉快地聊天，大家都感觉很开心，而且锅是圆形的，符合大团圆这一中国传统文化。 | Vì sao người Trung Quốc thích ăn lẩu? Vì khi ăn lẩu, người thân bạn bè quây quần quanh nồi lẩu nóng hổi, có thể vui vẻ trò chuyện, ai cũng thấy rất vui, hơn nữa nồi hình tròn, hợp với ý nghĩa đoàn viên trong văn hóa truyền thống Trung Quốc.
+
+=== du-1300
+title: 你发微博了吗？ (Cậu đăng Weibo chưa?)
+topic: Mạng xã hội
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/1300.txt
+小何：露西，你最近发微博了吗？ | Lucy, dạo này cậu có đăng Weibo không?
+露西：什么围脖呀？ | Khăn quàng cổ gì cơ?
+露西：你们公司还会发围脖给你们？ | Công ty các cậu còn phát khăn quàng cổ cho các cậu à?
+露西：但是现在都到夏天了，不用围脖了吧？ | Nhưng bây giờ đã là mùa hè rồi, không cần khăn quàng nữa đâu nhỉ?
+小何：看你想到哪去了？ | Cậu nghĩ đi đâu thế?
+小何：我说的是“微博”。 | Tớ nói là "Weibo" cơ.
+露西：微博是什么呀？ | Weibo là gì thế?
+小何：微博就像你们那儿的推特，每一个微博的字数要在140个字以内。 | Weibo giống như Twitter bên các cậu, mỗi bài Weibo phải trong vòng 140 chữ.
+小何：我们很多最新的消息都是看微博知道的。 | Rất nhiều tin mới nhất bọn tớ đều biết nhờ xem Weibo.
+小何：你可以看别人的微博，也可以写微博给别人看。 | Cậu có thể xem Weibo của người khác, cũng có thể viết Weibo cho người khác xem.
+露西：你们中国人都用微博吗？ | Người Trung Quốc các cậu đều dùng Weibo à?
+小何：对呀！ | Đúng rồi!
+小何：很多人都用。 | Rất nhiều người dùng.
+小何：在微博里，你可以看到很多新的消息，还可以学到很多流行语。 | Trên Weibo, cậu có thể thấy nhiều tin mới, còn học được nhiều từ đang thịnh hành.
+小何：如果看到感兴趣的人，你可以关注他。 | Nếu thấy người mình quan tâm, cậu có thể theo dõi họ.
+小何：现在不单中国人，很多外国朋友也都开微博了。 | Bây giờ không chỉ người Trung Quốc, nhiều bạn nước ngoài cũng mở Weibo rồi.
+露西：不错不错，那我也要试试！ | Hay đấy, hay đấy, vậy tớ cũng phải thử xem!
+
+=== du-521
+title: 学霸奶奶 (Bà cụ học giỏi)
+topic: Con người
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/521.txt
+最近，一名81岁的“学霸奶奶”红遍网络，因为她在今年拿到了天津大学的毕业证书。 | Gần đây, một "bà cụ học bá" 81 tuổi nổi khắp mạng, vì năm nay bà đã nhận được bằng tốt nghiệp của Đại học Thiên Tân.
+这名“学霸奶奶“名叫薛敏修，之前因为种种原因，没能上大学，但她心里一直有一个“大学梦”。 | "Bà cụ học bá" này tên là Tiết Mẫn Tu, trước đây vì nhiều lý do mà không thể học đại học, nhưng trong lòng bà luôn có một "giấc mơ đại học".
+在中国，2001年以前只有25岁以下的人能参加高考，然后上大学。 | Ở Trung Quốc, trước năm 2001 chỉ người dưới 25 tuổi mới được thi đại học rồi vào đại học.
+所以，薛奶奶虽然有“大学梦”，却没法上大学。 | Vì vậy, tuy bà Tiết có "giấc mơ đại học" nhưng lại không có cách nào học đại học.
+2001年以后，中国高考没有了这个年龄的规定，薛奶奶才决定参加高考。 | Sau năm 2001, kỳ thi đại học của Trung Quốc không còn quy định về tuổi này nữa, bà Tiết mới quyết định đi thi.
+她考了三次，后来终于进了天津大学。 | Bà thi ba lần, sau đó cuối cùng cũng vào được Đại học Thiên Tân.
+薛奶奶学习很认真，每天5点起床学习，白天没事的时候，她就学习。 | Bà Tiết học rất chăm chỉ, mỗi ngày 5 giờ sáng đã dậy học, ban ngày lúc không có việc gì là bà lại học.
+她很少看电视剧，因为她觉得看电视剧浪费时间。 | Bà rất ít xem phim truyền hình, vì bà thấy xem phim truyền hình là lãng phí thời gian.
+薛奶奶除了学习大学的课程，还自学了英语、法语。 | Ngoài các môn ở đại học, bà Tiết còn tự học tiếng Anh, tiếng Pháp.
+而计算机是她觉得最难的课程，她考了6次，才通过了“计算机”这门课程的考试，最后顺利拿到了天津大学的毕业证书。 | Còn tin học là môn bà thấy khó nhất, bà thi 6 lần mới qua được môn "Máy tính", cuối cùng thuận lợi nhận bằng tốt nghiệp của Đại học Thiên Tân.
+网友们看到这个消息后，都说：“活到老，学到老！ | Sau khi thấy tin này, cư dân mạng đều nói: "Sống đến già, học đến già!
+连老奶奶都那么认真学习，我们不努力怎么行？” | Đến bà cụ còn học chăm chỉ như thế, chúng ta không cố gắng sao được?"
+
+=== du-737
+title: 你怎么看996？ (Bạn nghĩ gì về 996?)
+topic: Công việc
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/737.txt
+最近，在中国996工作制红遍网络。 | Gần đây, chế độ làm việc 996 nổi khắp mạng ở Trung Quốc.
+所谓996工作制，就是早上9点上班，晚上9点下班，每周工作6天。 | Cái gọi là chế độ 996 tức là 9 giờ sáng đi làm, 9 giờ tối tan làm, mỗi tuần làm 6 ngày.
+每天工作12个小时，每周只能休息1天，这么高强度的工作，是中国程序员的工作常态。 | Mỗi ngày làm việc 12 tiếng, mỗi tuần chỉ được nghỉ 1 ngày, công việc cường độ cao như vậy là chuyện thường ngày của lập trình viên Trung Quốc.
+有程序员在世界级的代码仓库GitHub上建立项目，表达了对996工作制的不满。 | Có lập trình viên đã lập một dự án trên GitHub, kho mã nguồn tầm cỡ thế giới, để bày tỏ sự bất mãn với chế độ 996.
+短短几天内，该项目获得大量程序员的关注和支持。 | Chỉ trong vài ngày ngắn ngủi, dự án này đã nhận được sự quan tâm và ủng hộ của rất nhiều lập trình viên.
+随后，互联网巨头纷纷对996工作制作出反应。 | Sau đó, các ông lớn internet lần lượt lên tiếng về chế độ 996.
+阿里巴巴创始人马云发表言论，他赞扬了这种极度过劳的工作方式，并认为这“不是问题”，而是一种“福报”。 | Mã Vân, người sáng lập Alibaba, phát biểu ca ngợi cách làm việc quá sức cực độ này, cho rằng đây "không phải là vấn đề" mà là một loại "phúc báo".
+随着马云的发言，一时间，996被推上了风口浪尖。 | Sau phát ngôn của Mã Vân, nhất thời 996 bị đẩy lên đầu sóng ngọn gió.
+员工们不喜欢996工作制，他们认为，996工作制让他们没有了自己的时间，也没有时间和家人在一起。 | Nhân viên không thích chế độ 996, họ cho rằng nó khiến họ không còn thời gian riêng, cũng không có thời gian ở bên gia đình.
+还有很多人担心，如果996工作制成为企业默认的工作制度，那如果有人准时下班，反倒会被认为是不爱工作的懒人。 | Còn nhiều người lo rằng, nếu 996 trở thành chế độ làm việc mặc định của doanh nghiệp thì ai tan làm đúng giờ ngược lại sẽ bị coi là kẻ lười không thích làm việc.
+而很多老板们则非常推崇996工作制，他们认为，年轻人就应该奋斗。 | Còn nhiều ông chủ thì lại rất đề cao chế độ 996, họ cho rằng người trẻ thì nên phấn đấu.
+现在不996，什么时候才996？ | Bây giờ không 996 thì bao giờ mới 996?
+那么你呢？ | Vậy còn bạn?
+你怎么看996工作制？ | Bạn nghĩ gì về chế độ 996?
+你每天几点上班、几点下班？ | Mỗi ngày bạn đi làm lúc mấy giờ, tan làm lúc mấy giờ?
+你每周工作几天？ | Mỗi tuần bạn làm việc mấy ngày?
+
+=== du-986
+title: 直播经济 (Kinh tế livestream)
+topic: Công nghệ
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/986.txt
+中国人现在购物的方式有三种主要的模式。 | Cách mua sắm của người Trung Quốc hiện nay có ba kiểu chính.
+第一种是传统的去商店里买东西。 | Kiểu thứ nhất là kiểu truyền thống, đến cửa hàng mua đồ.
+第二种是通过各种网购平台购物，比如在淘宝上购物。 | Kiểu thứ hai là mua qua các nền tảng mua sắm trên mạng, ví dụ mua trên Taobao.
+现在还有第三种新兴的购物方式。 | Bây giờ còn có kiểu mua sắm mới nổi thứ ba.
+这第三种购物形式就是通过观看主播直播，在直播间里购买主播展示的商品。 | Kiểu mua sắm thứ ba này là xem người dẫn livestream rồi mua ngay trong phòng livestream những món mà họ giới thiệu.
+主播什么都可以卖。 | Người livestream cái gì cũng bán được.
+有在直播间里卖化妆品的，有卖零食的，有卖衣服的。 | Có người bán mỹ phẩm trong phòng livestream, có người bán đồ ăn vặt, có người bán quần áo.
+各种各样的东西都有。 | Đủ loại đồ đều có.
+甚至还有主播卖房子、卖火箭。 | Thậm chí còn có người livestream bán nhà, bán tên lửa.
+很火的一位直播一哥和马云一起比赛卖过口红。 | Một "anh cả livestream" rất nổi từng thi bán son với Mã Vân.
+结果五分钟内那位直播一哥卖出了一万五千支口红。 | Kết quả là trong vòng năm phút, "anh cả livestream" đó bán được mười lăm nghìn thỏi son.
+而马云仅仅卖出了十支口红。 | Còn Mã Vân chỉ bán được mười thỏi son.
+直播卖货这种形式也为很多不为人知的小商家找到了新的出路。 | Hình thức bán hàng qua livestream cũng mở ra lối đi mới cho nhiều người bán nhỏ không mấy ai biết đến.
+很多偏远地区的果农也开始直播展示他们的水果。 | Nhiều nông dân trồng cây ăn quả ở vùng xa cũng bắt đầu livestream giới thiệu trái cây của họ.
+看直播的人看到非常新鲜的水果，就会通过直播里的链接购买。 | Người xem livestream thấy trái cây rất tươi thì sẽ mua qua đường link trong buổi livestream.
+各种各样的线下店铺也纷纷开启了线上直播的模式。 | Đủ loại cửa hàng ngoài đời cũng lần lượt mở livestream trên mạng.
+很多大商场也进行了直播。 | Nhiều trung tâm thương mại lớn cũng đã livestream.
+人们足不出户就可以在线上云逛街。 | Mọi người không cần ra khỏi nhà cũng có thể "dạo phố trên mây".
+所以有专家猜想，将来直播经济可能会发展出一种新的经济生态系统。 | Vì vậy có chuyên gia dự đoán, trong tương lai kinh tế livestream có thể phát triển thành một hệ sinh thái kinh tế mới.
+
+=== du-118
+title: 你给力吗？ (Bạn có "gěilì" không?)
+topic: Ngôn ngữ mạng
+src: du
+by: Du Chinese
+url: https://static.duchinese.net/resources/lesson_texts/118.txt
+“这个办法太好了”、 “你真厉害”…… | "Cách này hay quá", "Bạn giỏi thật"…
+除了用“好”、“厉害”，我们还可以用“给力”来表达一样的意思。 | Ngoài "hay", "giỏi", chúng ta còn có thể dùng "gěilì" để diễn đạt ý tương tự.
+所以你可以说“这个办法太给力了”、 “你真给力”…… | Vì vậy bạn có thể nói "Cách này đỉnh quá", "Bạn đỉnh thật"…
+“给力”是有帮助、给面子、好的意思。 | "Gěilì" có nghĩa là có ích, nể mặt, tốt.
+那没有帮助、不好就是“不给力”啦。 | Vậy thì không có ích, không tốt chính là "không gěilì" rồi.
+“给力”原来是北方一些地方的方言，后来在网络上流行起来，现在还出现在了词典里。 | "Gěilì" vốn là tiếng địa phương ở một số nơi miền Bắc, sau đó thịnh hành trên mạng, bây giờ còn xuất hiện trong từ điển.
+“给力”可以用在很多地方。 | "Gěilì" có thể dùng ở rất nhiều chỗ.
+工作上，你可以说“我们老板真给力，每个月都给我们发奖金”；生活中，你可以说“这个网速太不给力了，看电视剧老卡”；看球赛时，大家用得最多的也是“给力”，比如“德国太给力了”、“这场球不给力啊”等等。 | Trong công việc, bạn có thể nói "Sếp bọn mình đỉnh thật, tháng nào cũng phát thưởng"; trong cuộc sống, bạn có thể nói "Mạng này tệ quá, xem phim cứ giật mãi"; khi xem bóng đá, từ mọi người dùng nhiều nhất cũng là "gěilì", ví dụ "Đức đỉnh quá", "Trận này chán quá", v.v.
+你也试着用用“给力”吧，别人会觉得你的中文很给力哦。 | Bạn cũng thử dùng "gěilì" xem, người khác sẽ thấy tiếng Trung của bạn rất đỉnh đấy.
+
+=== voa-shihua-1
+title: 很臭的大花 (Bông hoa khổng lồ rất hôi)
+topic: Khoa học
+src: voa
+url: https://www.voachinese.com/a/blooming-corpse-flowers-attract-thousands-at-us-botanic-garden-20260609/8159058.html
+date: 6/2026
+美国有一个很大的植物园。 | Ở Mỹ có một vườn thực vật rất lớn.
+今年六月，那里有两朵大花一起开了。 | Tháng 6 năm nay, ở đó có hai bông hoa lớn cùng nở.
+这种花又高又大，但是一点儿也不香。 | Loài hoa này vừa cao vừa to, nhưng chẳng thơm chút nào.
+它的味道很臭，像坏了的肉一样。 | Mùi của nó rất hôi, giống như thịt bị hỏng.
+所以大家叫它“尸花”。 | Vì vậy mọi người gọi nó là "hoa xác chết".
+虽然很臭，但是有几千个人来看它。 | Tuy rất hôi nhưng có mấy nghìn người đến xem.
+为什么呢？ | Vì sao vậy?
+因为这种花三年到五年才开一次，每次只开两三天。 | Vì loài hoa này ba đến năm năm mới nở một lần, mỗi lần chỉ nở hai ba ngày.
+有一家人为了看花，还自己做了T恤，开车来到这里。 | Có một gia đình vì muốn xem hoa còn tự làm áo phông rồi lái xe đến đây.
+如果你这次没看到，就要再等几年了。 | Nếu lần này bạn không xem được thì phải chờ thêm mấy năm nữa.
+
+=== voa-shihua-2
+title: “尸花”为什么这么受欢迎？ (Vì sao "hoa xác chết" được yêu thích đến thế?)
+topic: Khoa học
+src: voa
+url: https://www.voachinese.com/a/blooming-corpse-flowers-attract-thousands-at-us-botanic-garden-20260609/8159058.html
+date: 6/2026
+今年六月，华盛顿的美国植物园里，两株巨花魔芋同时开放，吸引了数千名游客。 | Tháng 6 năm nay, tại Vườn Thực vật Hoa Kỳ ở Washington, hai cây chân bê titan cùng lúc nở hoa, thu hút hàng nghìn du khách.
+这种植物俗称“尸花”，因为它开花时会散发出类似腐肉的气味。 | Loài cây này thường gọi là "hoa xác chết", vì khi nở nó tỏa ra mùi giống thịt thối.
+它的老家在印度尼西亚，在野外可以长到三米多高。 | Quê hương của nó ở Indonesia, ngoài tự nhiên có thể cao hơn ba mét.
+尸花每三到五年才开一次，而且花期只有两三天，因此能亲眼看到的人并不多。 | Hoa xác chết ba đến năm năm mới nở một lần, mà mỗi lần chỉ kéo dài hai ba ngày, nên không nhiều người được tận mắt nhìn thấy.
+为了让更多人有机会闻一闻这种著名的臭味，植物园特意开放到晚上九点。 | Để nhiều người có cơ hội ngửi thử mùi hôi nổi tiếng này, vườn thực vật đã đặc biệt mở cửa đến 9 giờ tối.
+一位从马里兰州开车来的爸爸说，他们全家还专门做了尸花T恤。 | Một ông bố lái xe từ bang Maryland đến kể rằng cả nhà còn làm riêng áo phông hoa xác chết.
+不过，热闹的背后也有让人担心的事实。 | Tuy nhiên, đằng sau sự náo nhiệt cũng có một sự thật đáng lo.
+据估计，野外的尸花已经不到一千株，被列为濒危物种。 | Theo ước tính, hoa xác chết ngoài tự nhiên đã chưa đến một nghìn cây, được xếp vào loài nguy cấp.
+森林被非法砍伐，它们的生存空间也越来越小。 | Rừng bị chặt phá trái phép, không gian sống của chúng cũng ngày càng thu hẹp.
+
+=== voa-tiktok-1
+title: 停不下来的手机 (Chiếc điện thoại không dừng lại được)
+topic: Công nghệ
+src: voa
+url: https://www.voachinese.com/a/eu-fines-tiktok-2-billion-over-addictive-design-20261217/8237188.html
+date: 12/2026
+你每天看多长时间的短视频？ | Mỗi ngày bạn xem video ngắn bao lâu?
+很多人本来只想看五分钟，可是一看就是两个小时。 | Nhiều người vốn chỉ định xem năm phút, nhưng hễ xem là hết hai tiếng.
+欧盟认为，这不只是用户自己的问题。 | Liên minh châu Âu cho rằng đây không chỉ là vấn đề của người dùng.
+今年十二月，欧盟决定罚TikTok十九亿多欧元。 | Tháng 12 năm nay, EU quyết định phạt TikTok hơn 1,9 tỷ euro.
+欧盟说，这个应用的设计让人很难停下来，对孩子特别不好。 | EU nói thiết kế của ứng dụng này khiến người ta khó dừng lại, đặc biệt không tốt cho trẻ em.
+比如，一个视频结束了，下一个会自动开始。 | Ví dụ, một video vừa hết thì video tiếp theo tự động bắt đầu.
+TikTok不同意这个决定，准备去法院。 | TikTok không đồng ý với quyết định này và chuẩn bị ra tòa.
+公司说，他们已经提醒十八岁以下的用户，每天最好只看六十分钟。 | Công ty nói họ đã nhắc người dùng dưới 18 tuổi mỗi ngày tốt nhất chỉ nên xem 60 phút.
+你觉得谁应该负责，是公司、父母，还是我们自己？ | Theo bạn ai nên chịu trách nhiệm: công ty, cha mẹ, hay chính chúng ta?
+
+=== voa-tiktok-2
+title: 让人上瘾的设计该不该罚？ (Thiết kế gây nghiện có đáng bị phạt?)
+topic: Công nghệ
+src: voa
+url: https://www.voachinese.com/a/eu-fines-tiktok-2-billion-over-addictive-design-20261217/8237188.html
+date: 12/2026
+今年十二月，欧盟对TikTok处以19.1亿欧元的罚款，理由是它的设计容易让人上瘾。 | Tháng 12 năm nay, EU phạt TikTok 1,91 tỷ euro với lý do thiết kế của ứng dụng dễ gây nghiện.
+欧盟委员会指出，无限滚动、自动播放和高度个性化的推荐，都会带来健康风险。 | Ủy ban châu Âu chỉ ra rằng cuộn vô tận, tự động phát và gợi ý được cá nhân hóa cao đều gây rủi ro cho sức khỏe.
+一位负责科技事务的官员甚至把这款应用比作老虎机，而且未成年人一天二十四小时都能接触到。 | Một quan chức phụ trách công nghệ thậm chí ví ứng dụng này như máy đánh bạc, mà trẻ vị thành niên có thể tiếp cận suốt 24 giờ mỗi ngày.
+数据显示，在使用TikTok的未成年人当中，有百分之十五每天使用超过四个小时。 | Dữ liệu cho thấy trong số trẻ vị thành niên dùng TikTok, 15% dùng hơn bốn tiếng mỗi ngày.
+欧盟要求公司关闭最容易上瘾的功能，并防止未成年人在夜间使用。 | EU yêu cầu công ty tắt những tính năng dễ gây nghiện nhất và ngăn trẻ vị thành niên dùng vào ban đêm.
+TikTok则表示会提出上诉，认为这个决定出于政治考虑，而不是客观证据。 | Còn TikTok cho biết sẽ kháng cáo, cho rằng quyết định này xuất phát từ cân nhắc chính trị chứ không phải bằng chứng khách quan.
+公司还强调，早在2023年就为未成年用户设置了每天六十分钟的使用限制。 | Công ty còn nhấn mạnh rằng ngay từ năm 2023 họ đã đặt giới hạn 60 phút mỗi ngày cho người dùng vị thành niên.
+按照规定，它必须在2027年5月之前提交改进计划，否则可能面临更多罚款。 | Theo quy định, họ phải nộp kế hoạch cải thiện trước tháng 5 năm 2027, nếu không có thể bị phạt thêm.
+有欧洲议员认为，其他社交平台也应该接受同样的调查。 | Có nghị sĩ châu Âu cho rằng các nền tảng mạng xã hội khác cũng nên bị điều tra tương tự.
+
+=== gv-taiji-1
+title: 爷爷教我打太极 (Ông nội dạy tôi đánh thái cực quyền)
+topic: Văn hóa
+src: gv
+by: Jo Carter
+url: https://zht.globalvoices.org/2025/07/29/37175/
+date: 7/2025
+早上，在中国的公园里，常常能看到老人打太极拳。 | Buổi sáng, trong công viên ở Trung Quốc, thường thấy người già đánh thái cực quyền.
+他们的动作很慢，看起来很容易。 | Động tác của họ rất chậm, trông có vẻ rất dễ.
+但是孙老师说，太极拳不只是老人的运动。 | Nhưng thầy Tôn nói thái cực quyền không chỉ là môn thể dục của người già.
+孙老师八岁开始跟爷爷学习。 | Thầy Tôn bắt đầu học với ông nội từ năm tám tuổi.
+第一天，爷爷就让他出去跟村里的孩子打。 | Ngay ngày đầu tiên, ông đã bảo thầy ra ngoài đấu với bọn trẻ trong làng.
+现在他在长春教太极拳，教过一千多个学生。 | Bây giờ thầy dạy thái cực quyền ở Trường Xuân, đã dạy hơn một nghìn học trò.
+他说，男人和女人都可以学，最重要的是真心喜欢。 | Thầy nói nam hay nữ đều học được, quan trọng nhất là thật lòng yêu thích.
+刚开始学动作，然后练力量，最后练的是自己的心。 | Lúc đầu học động tác, sau đó luyện sức mạnh, cuối cùng là luyện cái tâm của mình.
+
+=== gv-taiji-2
+title: 太极拳真的只是慢动作吗？ (Thái cực quyền có thật chỉ là động tác chậm?)
+topic: Văn hóa
+src: gv
+by: Jo Carter
+url: https://zht.globalvoices.org/2025/07/29/37175/
+date: 7/2025
+提到太极拳，有人想到公园里慢慢活动的老人，也有人想到武侠电影里的高手。 | Nhắc đến thái cực quyền, có người nghĩ tới các cụ già vận động chậm rãi trong công viên, có người lại nghĩ tới cao thủ trong phim võ hiệp.
+在孙佩强看来，这两种印象都不完整。 | Theo Tôn Bội Cường, cả hai ấn tượng này đều chưa đầy đủ.
+他出生在一个习武的家庭，八岁起跟爷爷学拳，如今在长春开了自己的武馆。 | Ông sinh ra trong một gia đình luyện võ, học quyền với ông nội từ năm tám tuổi, nay đã mở võ quán riêng ở Trường Xuân.
+他介绍说，太极拳有不同的流派，其中陈氏和杨氏流传最广。 | Ông giới thiệu rằng thái cực quyền có nhiều phái khác nhau, trong đó họ Trần và họ Dương phổ biến nhất.
+杨氏动作平缓，比较适合中老年人；陈氏有快有慢，学起来更难。 | Phái họ Dương động tác êm, hợp với người trung niên và cao tuổi hơn; phái họ Trần lúc nhanh lúc chậm, học khó hơn.
+他认为，如果只练柔和的动作，年纪大了以后，肌肉的力量会慢慢退化。 | Ông cho rằng nếu chỉ luyện động tác mềm mại thì khi lớn tuổi, sức mạnh cơ bắp sẽ dần thoái hóa.
+所以练拳要有刚有柔，两者结合才能保持健康。 | Vì vậy luyện quyền phải có cương có nhu, kết hợp cả hai mới giữ được sức khỏe.
+他还觉得，瑜伽和太极拳有不少相似的地方，都重视呼吸和内在的感受。 | Ông còn thấy yoga và thái cực quyền có không ít điểm giống nhau, đều coi trọng hơi thở và cảm nhận bên trong.
+不同的是，太极拳本来是一种武术，讲究进攻和防守的平衡。 | Khác ở chỗ thái cực quyền vốn là một môn võ, chú trọng cân bằng giữa tấn công và phòng thủ.
+
+=== gv-zuyu-1
+title: 用手机学奶奶的语言 (Học ngôn ngữ của bà bằng điện thoại)
+topic: Con người
+src: gv
+by: Rising Voices
+url: https://zht.globalvoices.org/2025/06/18/37031/
+date: 6/2025
+Omah是台湾的阿美族人，他的工作是做学习语言的应用。 | Omah là người dân tộc Amis ở Đài Loan, công việc của anh là làm ứng dụng học ngôn ngữ.
+阿美族有二十三万多人，但是会说阿美语的年轻人很少。 | Dân tộc Amis có hơn 230 nghìn người, nhưng người trẻ biết nói tiếng Amis rất ít.
+说得好的人，大部分都五十岁以上了。 | Người nói giỏi phần lớn đều trên năm mươi tuổi rồi.
+为什么年轻人不想学呢？ | Vì sao người trẻ không muốn học?
+有的人觉得，这是老人的语言，以后没有用。 | Có người thấy đây là ngôn ngữ của người già, sau này chẳng dùng đến.
+Omah不这样想。 | Omah không nghĩ như vậy.
+他做了一个手机应用，让大家可以跟着练习说话。 | Anh làm một ứng dụng điện thoại để mọi người có thể tập nói theo.
+他希望年轻人知道，自己的语言也可以很现代。 | Anh mong người trẻ biết rằng ngôn ngữ của mình cũng có thể rất hiện đại.
+
+=== gv-zuyu-2
+title: 族语也可以很现代 (Tiếng dân tộc cũng có thể rất hiện đại)
+topic: Con người
+src: gv
+by: Rising Voices
+url: https://zht.globalvoices.org/2025/06/18/37031/
+date: 6/2025
+阿美族是台湾人口最多的原住民族，大约有二十三万人。 | Amis là dân tộc bản địa đông dân nhất Đài Loan, có khoảng 230 nghìn người.
+可是一项走访了两百多个部落的调查发现，能流利说阿美语的人，平均年龄在五十岁以上。 | Thế nhưng một cuộc khảo sát đi qua hơn hai trăm bộ lạc phát hiện những người nói tiếng Amis lưu loát có tuổi trung bình trên năm mươi.
+来自花莲的Omah Canglah决定用科技改变这种情况。 | Omah Canglah, đến từ Hoa Liên, quyết định dùng công nghệ để thay đổi tình trạng này.
+他在一家科技公司当产品经理，负责开发练习口语的应用。 | Anh làm quản lý sản phẩm tại một công ty công nghệ, phụ trách phát triển ứng dụng luyện nói.
+他发现，很多教材只谈种田和大自然，让年轻人觉得族语既古老又不实用。 | Anh nhận thấy nhiều giáo trình chỉ nói về làm ruộng và thiên nhiên, khiến người trẻ thấy tiếng dân tộc vừa cổ xưa vừa không thực dụng.
+开发的过程并不顺利，因为许多科技词汇在阿美语里根本不存在。 | Quá trình phát triển không hề suôn sẻ, vì nhiều từ công nghệ hoàn toàn không tồn tại trong tiếng Amis.
+语音识别也需要大量年轻人的录音，而会说的年轻人实在太少了。 | Nhận dạng giọng nói cũng cần rất nhiều bản thu của người trẻ, mà người trẻ biết nói thì thật sự quá ít.
+他建议在社交平台上多发有趣的短视频，甚至把游戏翻译成族语。 | Anh đề nghị đăng nhiều video ngắn thú vị lên mạng xã hội, thậm chí dịch trò chơi sang tiếng dân tộc.
+只有当一种语言出现在日常生活里，人们才会愿意继续使用它。 | Chỉ khi một ngôn ngữ xuất hiện trong đời sống hằng ngày thì người ta mới muốn tiếp tục dùng nó.
+
+=== goc-shuyin
+title: 免费的空调 (Chiếc điều hòa miễn phí)
+topic: Môi trường
+src: goc
+ref: The Reporter (報導者)
+url: https://www.twreporter.org/a/data-reporter-urban-trees-issue
+date: 2026
+夏天走在城市里，你会选择有太阳的一边，还是有树的一边？ | Mùa hè đi trong thành phố, bạn sẽ chọn bên có nắng hay bên có cây?
+答案很简单，因为大树下面凉快得多。 | Câu trả lời rất đơn giản, vì dưới cây to mát hơn nhiều.
+树叶能挡住阳光，还能让周围的空气变凉。 | Lá cây chắn được ánh nắng, còn làm không khí xung quanh mát hơn.
+可是，不是每个城市都有足够的树。 | Nhưng không phải thành phố nào cũng có đủ cây.
+有记者用卫星照片研究了台湾的三个大城市。 | Có nhà báo đã dùng ảnh vệ tinh để nghiên cứu ba thành phố lớn của Đài Loan.
+在台北，树荫大约占百分之二十八，高雄和台中只有百分之十左右。 | Ở Đài Bắc, bóng cây chiếm khoảng 28%, còn Cao Hùng và Đài Trung chỉ khoảng 10%.
+现在世界上有一个很有意思的目标，叫“3-30-300”。 | Hiện nay trên thế giới có một mục tiêu rất thú vị, gọi là "3-30-300".
+意思是：从家里的窗户能看到三棵树，社区里百分之三十的地方有树荫，走三百米就能到公园或者绿地。 | Nghĩa là: từ cửa sổ nhà mình nhìn thấy ba cái cây, 30% khu dân cư có bóng cây, đi bộ 300 mét là đến công viên hoặc mảng xanh.
+你住的地方能做到吗？ | Nơi bạn ở có làm được như vậy không?
+下次出门的时候，可以数一数路边的树。 | Lần sau ra ngoài, bạn thử đếm cây ven đường xem.
+
+=== goc-shangxue
+title: 从孩子的高度看马路 (Nhìn con đường từ tầm mắt trẻ em)
+topic: Đời sống
+src: goc
+ref: The Reporter (報導者)
+url: https://www.twreporter.org/a/school-zone-safety-pov-game
+date: 2026
+对大人来说，走路去学校是一件很简单的事。 | Với người lớn, đi bộ đến trường là chuyện rất đơn giản.
+可是，如果你只有一米二高，马路就完全不一样了。 | Nhưng nếu bạn chỉ cao một mét hai thì con đường hoàn toàn khác.
+路边的车和花盆会挡住你的眼睛，司机也看不见你。 | Xe đỗ và chậu cây ven đường che mắt bạn, tài xế cũng không nhìn thấy bạn.
+有的地方没有人行道，孩子只好走在汽车旁边。 | Có chỗ không có vỉa hè, trẻ em đành phải đi sát bên ô tô.
+有时候才走到一半，绿灯就快要结束了。 | Có khi mới đi được một nửa thì đèn xanh đã sắp hết.
+在台湾，每年大约有两万六千名学生遇到交通事故。 | Ở Đài Loan, mỗi năm có khoảng 26 nghìn học sinh gặp tai nạn giao thông.
+为了让大人了解这个问题，几位记者做了一个游戏。 | Để người lớn hiểu vấn đề này, mấy nhà báo đã làm một trò chơi.
+他们在一所小学附近拍了八千多张照片，用电脑做出一条很真实的街道。 | Họ chụp hơn tám nghìn tấm ảnh quanh một trường tiểu học, rồi dùng máy tính dựng nên một con phố rất thật.
+玩游戏的时候，你会变成一个小学生，自己走路去上学。 | Khi chơi, bạn sẽ trở thành một học sinh tiểu học, tự đi bộ đến trường.
+也许走完这条路以后，大人开车经过学校时会更慢、更小心。 | Có lẽ đi hết con đường ấy rồi, người lớn lái xe qua trường học sẽ chậm hơn và cẩn thận hơn.
+
+=== goc-zuihou
+title: 陪陌生人走最后一段路 (Đi cùng người lạ đoạn đường cuối)
+topic: Đời sống
+src: goc
+ref: The Reporter (報導者)
+url: https://www.twreporter.org/a/age-of-disconnection-strangers-last-journey
+date: 2026
+一位独自生活的老人好几天没有出门倒垃圾，邻居觉得不对劲。 | Một cụ già sống một mình mấy ngày liền không ra đổ rác, hàng xóm thấy có gì đó không ổn.
+这样的担心，有时是一场误会，有时却是真的。 | Nỗi lo như thế có khi chỉ là hiểu lầm, có khi lại là thật.
+在台湾，有些人去世以后，虽然有亲属，却没有人来认领。 | Ở Đài Loan, có những người sau khi qua đời, tuy có người thân nhưng không ai đến nhận.
+2020年，这样的情况只有七十多件，到了2025年已经增加到七百多件。 | Năm 2020, những trường hợp như vậy chỉ hơn bảy mươi vụ, đến năm 2025 đã tăng lên hơn bảy trăm.
+原因往往很复杂：有的家庭早就失去了联系，有的家属担心债务，也有人负担不起丧葬费。 | Nguyên nhân thường rất phức tạp: có gia đình đã mất liên lạc từ lâu, có thân nhân lo chuyện nợ nần, cũng có người không kham nổi chi phí tang lễ.
+这时，陪伴他们的反而是陌生人，比如社区干部、警察、法医和志愿者。 | Khi ấy, người ở bên họ lại là những người xa lạ, như cán bộ khu phố, cảnh sát, pháp y và tình nguyện viên.
+他们寻找家属，整理资料，安排简单的告别仪式。 | Họ tìm người thân, sắp xếp giấy tờ, lo một lễ tiễn biệt giản dị.
+这些工作很少有人看见，但是对他们来说，每个人都应该有尊严地离开。 | Những việc này ít ai nhìn thấy, nhưng với họ, ai cũng xứng đáng được ra đi trong phẩm giá.
+随着独居的人越来越多，也许我们能做的第一步，就是认识住在隔壁的人。 | Khi người sống một mình ngày càng nhiều, có lẽ bước đầu tiên chúng ta có thể làm là làm quen với người sống ngay bên cạnh.
+
+=== goc-longshelan
+title: 一杯龙舌兰酒的代价 (Cái giá của một ly tequila)
+topic: Môi trường
+src: goc
+ref: Trung tâm Thông tin Môi trường Đài Loan (環境資訊中心)
+url: https://e-info.org.tw/node/244252
+date: 12/2026
+聚会的时候，很多人喜欢点一杯玛格丽特。 | Khi tụ tập, nhiều người thích gọi một ly margarita.
+这种鸡尾酒的主角是龙舌兰酒，它的原料是一种长得像芦荟的植物。 | Nhân vật chính của loại cocktail này là rượu tequila, nguyên liệu của nó là một loài cây trông giống lô hội.
+按照规定，只有在墨西哥的指定地区，用蓝色龙舌兰生产的酒，才能叫这个名字。 | Theo quy định, chỉ rượu làm từ cây thùa xanh tại vùng chỉ định của Mexico mới được mang tên này.
+去年，墨西哥生产了大约五点八亿升龙舌兰酒，大部分卖到了国外。 | Năm ngoái, Mexico sản xuất khoảng 580 triệu lít tequila, phần lớn bán ra nước ngoài.
+生意越来越好，环境的压力也越来越大。 | Việc làm ăn càng tốt thì áp lực lên môi trường cũng càng lớn.
+为了多种龙舌兰，有些农民不再种粮食，有些地方甚至砍掉了森林。 | Để trồng thêm cây thùa, có nông dân thôi trồng lương thực, có nơi thậm chí chặt cả rừng.
+另外，每生产一升酒，就会留下十到十五升废液。 | Ngoài ra, cứ sản xuất một lít rượu lại để lại mười đến mười lăm lít nước thải.
+今年十一月，一家处理厂发生泄漏，废液流进小溪，造成大量鱼类死亡。 | Tháng 11 năm nay, một nhà máy xử lý bị rò rỉ, nước thải chảy vào con suối, làm cá chết hàng loạt.
+行业组织说，他们已经在环保方面投资了一亿多美元。 | Tổ chức ngành nói họ đã đầu tư hơn một trăm triệu đô la cho bảo vệ môi trường.
+但是当地一位议员认为，这个行业带来的收入太多，监管起来并不容易。 | Nhưng một nghị sĩ địa phương cho rằng ngành này mang lại quá nhiều thu nhập nên việc giám sát không hề dễ.
+下次举杯的时候，也许我们可以多想一想：这杯酒是怎么来的？ | Lần sau nâng ly, có lẽ chúng ta nên nghĩ thêm một chút: ly rượu này từ đâu mà có?
+
+=== goc-yanse
+title: 红色不够用了 (Khi màu đỏ không còn đủ dùng)
+topic: Môi trường
+src: goc
+ref: Trung tâm Thông tin Môi trường Đài Loan (環境資訊中心)
+url: https://e-info.org.tw/node/244237
+date: 12/2026
+看天气地图的时候，我们都知道：蓝色代表冷，红色代表热。 | Khi xem bản đồ thời tiết, ai cũng biết: màu xanh là lạnh, màu đỏ là nóng.
+可是今年十一月，科学家遇到了一个奇怪的问题：红色不够用了。 | Nhưng tháng 11 năm nay, các nhà khoa học gặp một vấn đề kỳ lạ: màu đỏ không đủ dùng nữa.
+许多地区的气温实在太高，如果继续用原来的颜色，地图上就只剩下一大片红色，什么也看不清楚。 | Nhiệt độ ở nhiều khu vực thật sự quá cao, nếu vẫn dùng màu cũ thì trên bản đồ chỉ còn một mảng đỏ lớn, chẳng nhìn rõ gì.
+于是，欧洲的一个气候机构增加了一种新的颜色，它有点儿发白，又有点儿发紫。 | Thế là một cơ quan khí hậu của châu Âu thêm một màu mới, hơi ngả trắng lại hơi ngả tím.
+气温这么高，主要有两个原因。 | Nhiệt độ cao như vậy chủ yếu có hai nguyên nhân.
+第一是全球变暖，第二是今年的厄尔尼诺现象特别强。 | Thứ nhất là nóng lên toàn cầu, thứ hai là hiện tượng El Niño năm nay đặc biệt mạnh.
+厄尔尼诺每隔几年出现一次，它会让太平洋的海水变暖，进而影响世界各地的天气。 | El Niño cứ vài năm lại xuất hiện một lần, nó làm nước biển Thái Bình Dương ấm lên, từ đó ảnh hưởng đến thời tiết khắp nơi trên thế giới.
+根据报告，今年十一月的全球平均气温比工业化以前高了两度多。 | Theo báo cáo, nhiệt độ trung bình toàn cầu tháng 11 năm nay cao hơn thời kỳ trước công nghiệp hóa hơn hai độ.
+专家预测，这次的影响可能会持续到明年春天。 | Các chuyên gia dự đoán ảnh hưởng lần này có thể kéo dài đến mùa xuân năm sau.
+地图可以增加新的颜色，但是地球只有一个。 | Bản đồ có thể thêm màu mới, nhưng Trái Đất thì chỉ có một.
+
+=== goc-tuwalu
+title: 住在飞机跑道旁边的国家 (Đất nước sống bên đường băng)
+topic: Thế giới
+src: goc
+ref: Trung tâm Thông tin Môi trường Đài Loan (環境資訊中心)
+url: https://e-info.org.tw/feature/36
+date: 2026
+图瓦卢是太平洋上的一个小国，由九个岛组成。 | Tuvalu là một nước nhỏ trên Thái Bình Dương, gồm chín hòn đảo.
+全国只有一万两千人左右，没有山，也没有河。 | Cả nước chỉ có khoảng mười hai nghìn người, không có núi, cũng không có sông.
+首都的机场很特别，因为跑道也是大家的马路。 | Sân bay ở thủ đô rất đặc biệt, vì đường băng cũng là đường đi của mọi người.
+飞机不来的时候，人们就在上面走路、骑车。 | Khi không có máy bay, mọi người đi bộ, đạp xe trên đó.
+这里的土地平均只比海面高两米，所以海水上升是一个很大的问题。 | Đất ở đây trung bình chỉ cao hơn mặt biển hai mét, nên nước biển dâng là một vấn đề rất lớn.
+过去三十年，附近的海面已经上升了十五厘米。 | Ba mươi năm qua, mực nước biển quanh đây đã dâng 15 xăng-ti-mét.
+科学家担心，到了2100年，这个国家可能不再适合居住。 | Các nhà khoa học lo rằng đến năm 2100, đất nước này có thể không còn ở được nữa.
+有些人已经决定搬到澳大利亚去工作或者学习。 | Có người đã quyết định chuyển sang Úc làm việc hoặc học tập.
+也有很多人想留下来，因为他们的家人、音乐和习惯都在这里。 | Cũng có nhiều người muốn ở lại, vì gia đình, âm nhạc và nếp sống của họ đều ở đây.
+如果有一天土地不见了，家还在吗？ | Nếu một ngày đất không còn nữa, liệu nhà có còn không?

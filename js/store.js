@@ -215,7 +215,7 @@ export function readLessons(json, makeId) {
   if (!['doc-han', 'doc-han-bai'].includes(d?.app) || !Array.isArray(d.lessons) || !d.lessons.every(validLesson)) throw new Error('File này không phải file bài của Đọc Hán.');
   const now = Date.now(), str = x => (typeof x === 'string' ? x : ''), list = d.lessons.filter(l => !l.deleted).map((l, i) => ({
     id: makeId(), created: now - i, page: 0, title: str(l.title), youtube: str(l.youtube), tags: Array.isArray(l.tags) ? l.tags.filter(t => typeof t === 'string') : [],
-    kind: l.kind === 'song' ? 'song' : 'text', lang: l.lang === 'yue' ? 'yue' : 'cmn', ...(Number.isFinite(l.shift) && { shift: l.shift }),
+    kind: l.kind === 'song' ? 'song' : 'text', lang: l.lang === 'yue' ? 'yue' : 'cmn', ...(Number.isFinite(l.shift) && { shift: l.shift }), ...(l.source && typeof l.source === 'object' && { source: l.source }),
     sentences: l.sentences.map(s => ({ ...s, speaker: str(s.speaker), vi: str(s.vi) })),
   }));
   tidy(list, [], {});

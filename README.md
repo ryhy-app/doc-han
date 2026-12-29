@@ -18,6 +18,7 @@ Mở http://localhost:8080. Không mở trực tiếp `index.html` vì trình du
 ## Tính năng
 
 - **Nạp bài:** văn bản, hội thoại `A: …`, `中文 | bản dịch`, transcript YouTube, file SRT/VTT. Có sẵn prompt nhờ AI làm sạch transcript hoặc viết bài.
+- **Khám phá:** bài có sẵn theo cấp HSK và chủ đề, có bản dịch, ghi rõ nguồn và giấy phép.
 - **Nạp bài hát:** lời thường hoặc LRC, giữ khổ và câu lặp. Lời chưa có mốc thì gõ nhịp để khớp với video YouTube. Khi sửa bài mới khớp một phần, dòng có `[--:--]` là câu chưa có mốc, cứ để nguyên.
 - **Karaoke:** bài có video thì từ đang nói được tô theo tiếng. Bài chưa có mốc: bấm "Tự khớp với video", dán bản chép lời YouTube (hoặc SRT/VTT/LRC), app so với bài đã nạp để lấy thời gian, giữ nguyên chữ của bài.
 - **Tiếng Quảng Đông:** chữ phồn thể, Jyutping, từ điển và mức thuộc riêng, giọng zh-HK.
@@ -41,6 +42,7 @@ Bài và tiến độ nằm trong IndexedDB của trình duyệt. Khóa API nằ
 | `js/app.js` | Khởi động, chuyển trang |
 | `js/ui.js` | Phần dùng chung: dựng phần tử, thông báo, đọc to, tính giờ học, nạp dữ liệu |
 | `js/home.js`, `editor.js`, `reader.js`, `practice.js`, `more.js` | Các trang |
+| `js/explore.js`, `data/explore.txt` | Trang Khám phá và nội dung các bài |
 | `js/dictation.js`, `js/spell.js` | Trang chép chính tả, phần chấm |
 | `js/strokes.js` | Thứ tự nét |
 | `js/importer.js`, `js/song.js` | Văn bản, lời bài hát → danh sách câu |
@@ -61,6 +63,11 @@ Từ tiếng Quảng có khóa `yue:` (ví dụ `yue:係`) trong cùng kho với
 Chạy test: `node --test`
 
 ## Nguồn dữ liệu
+
+- `data/explore.txt`: mỗi bài ghi nguồn ở dòng `src` và `url`.
+  - `du`: nguyên văn từ [Du Chinese, That's Mandarin, GoEast Mandarin](https://duchinese.net/l/oer), **CC BY-NC-SA 4.0**, đã tách câu và thêm bản dịch tiếng Việt (cùng giấy phép). Không dùng để kinh doanh.
+  - `voa`: rút gọn từ bài do VOA tự làm (phạm vi công cộng). `gv`: rút gọn từ [Global Voices](https://zht.globalvoices.org/), CC BY 3.0.
+  - `goc`: bài mới, chỉ lấy dữ kiện từ The Reporter và Trung tâm Thông tin Môi trường Đài Loan. Hai nơi này cấm sửa đổi (CC BY-NC-ND) nên không chép, rút gọn hay dịch bài của họ.
 
 - [CVDICT](https://github.com/ph0ngp/CVDICT) (Phong Phan) và [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0. `data/dict.txt`, `data/dict-en.txt` là bản đã chỉnh sửa, cùng giấy phép.
 - `data/dict-yue.txt`: [rime-cantonese](https://github.com/rime/rime-cantonese) (CC BY 4.0), [CC-Canto](https://cantonese.org/) và CC-CEDICT Cantonese Readings (CC BY-SA 3.0), đã gộp và chỉnh sửa.
