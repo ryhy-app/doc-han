@@ -44,6 +44,8 @@ function takeSpeakers(rows, names) {
   });
 }
 
+/** Dòng pinyin trong phụ đề không phải bản dịch. Các dấu này tiếng Việt và tiếng Anh không dùng. */
+const PINYIN = /[āēīōūǖǎěǐǒǔǚǘǜ]/i;
 export function parseCues(lines) {
   const rows = [];
   let cur = null;
@@ -57,7 +59,7 @@ export function parseCues(lines) {
   }
   return rows.map(r => {
     // Phụ đề song ngữ: dòng có chữ Hán là câu, dòng còn lại là bản dịch.
-    const zh = r.parts.filter(hasHan), other = r.parts.filter(p => p && !hasHan(p));
+    const zh = r.parts.filter(hasHan), other = r.parts.filter(p => p && !hasHan(p) && !PINYIN.test(p));
     const [text, vi] = splitVi(zh.join(' '));
     return { start: r.start, end: r.end, text, vi: vi || other.join(' ') };
   });

@@ -57,6 +57,11 @@ test('xuất Anki: dấu nháy kép không mở ô trích dẫn', () => {
   const t = study.ankiText([{ r: { w: '好', note: '', ctx: { text: '"你好！' } }, py: 'hǎo', hv: '', m: '' }]);
   assert.ok(!t.includes('"') && t.includes('&quot;你好！'));
 });
+test('phụ đề kèm dòng pinyin: pinyin không bị coi là bản dịch', () => {
+  const cue = x => 'WEBVTT\n\n00:01.000 --> 00:02.000\n' + x + '\n大家好';
+  assert.equal(parseText(cue('Dàjiā hǎo'))[0].vi, '');
+  assert.equal(parseText(cue('Chào mọi người, đã lâu không gặp'))[0].vi, 'Chào mọi người, đã lâu không gặp');
+});
 test('đọc bản dịch có xuống dòng kiểu Windows', () => {
   assert.deepEqual([...readTranslation('1. Xin chào\r\n2. Tạm biệt\r\n', 2)], [[0, 'Xin chào'], [1, 'Tạm biệt']]);
 });
