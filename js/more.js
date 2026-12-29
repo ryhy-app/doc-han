@@ -7,6 +7,7 @@ import * as media from './media.js';
 import * as claude from './claude.js';
 import * as google from './google.js';
 import { PROVIDERS, getProvider, setProvider } from './llm.js';
+import { makeLink, readLink, tail, takeKey } from './keylink.js';
 import { h, S, view, toast, ago, zh, langOf, page, setStatus, bulkBar, refreshDue, applyCustom, applyVoices, applyTheme, sayRec, download, backup, loadYue, newId } from './ui.js';
 
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -107,8 +108,31 @@ const AI = {
 };
 
 /** Mục AI trong Cài đặt: bên cung cấp, khóa, mô hình, mức đã dùng. */
+/** Nút chép: báo kết quả ngay trên nút. */
+const copyBtn = (label, text) => h('button', { onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text); b.textContent = 'Đã chép'; } catch { b.textContent = 'Trình duyệt không cho chép'; } setTimeout(() => { b.textContent = label; }, 2500); } }, label);
+
+let qrLib;
+const loadQR = () => qrLib ||= new Promise((ok, no) => document.head.append(h('script', { src: 'vendor/qrcode.min.js', onload: () => (window.QRCode ? ok() : no(new Error('QR'))), onerror: no }))).catch(e => { qrLib = null; throw e; });
+
+/** Mã QR và link để máy khác dùng cùng khóa Google. */
+function shareKey() {
+  const box = h('div', { class: 'share-key' });
+  const btn = h('button', { 'aria-expanded': 'false', onclick: async () => {
+    if (box.firstChild) { box.replaceChildren(); btn.setAttribute('aria-expanded', 'false'); return; }
+    const k = google.getKey();
+    if (!k) return box.replaceChildren(h('p', { role: 'status' }, 'Khóa đã bị xóa ở tab khác.'));
+    const link = makeLink(k), qr = h('div', { class: 'qr', role: 'img', 'aria-label': 'Mã QR chứa khóa' });
+    box.replaceChildren(h('p', {}, 'Mở camera của máy kia, quét mã rồi bấm "Lưu và thử". Mỗi máy chỉ cần làm một lần. Máy kia phải hiện khóa có đuôi ', h('b', {}, tail(k)), '.'), qr,
+      h('p', { class: 'hint' }, 'Mã này chứa khóa của bạn: ai có ảnh chụp mã hoặc link đều dùng được khóa. Đừng gửi link qua Zalo, Messenger hay email. Xong thì bấm nút trên để ẩn.'), copyBtn('Chép link', link));
+    btn.setAttribute('aria-expanded', 'true');
+    try { await loadQR(); new window.QRCode(qr, { text: link, width: 240, height: 240, correctLevel: window.QRCode.CorrectLevel.M }); qr.title = ''; }
+    catch { qr.replaceWith(h('p', { class: 'no' }, 'Không tạo được mã QR. Dùng nút Chép link.')); }
+  } }, 'Chuyển khóa sang máy khác');
+  return h('div', {}, btn, box);
+}
+
 function aiSection() {
-  const id = getProvider(), { name, api } = PROVIDERS[id], ui = AI[id];
+  const raw = takeKey(), sent = raw && google.looksLikeKey(raw) ? raw : '', id = sent ? 'google' : getProvider(), { name, api } = PROVIDERS[id], ui = AI[id];
   const who = h('select', { id: 's-provider', onchange: () => { ctl?.abort(); setProvider(who.value); const next = aiSection(); box.replaceWith(next); next.querySelector('#s-provider').focus(); } }, Object.entries(PROVIDERS).map(([k, p]) => h('option', { value: k }, p.label)));
   who.value = id;
   const key = h('input', { id: 's-key', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: ui.hold });
@@ -116,16 +140,17 @@ function aiSection() {
   const model = h('select', { id: 's-model', onchange: () => api.setModel(model.value) }, Object.entries(api.MODELS).map(([k, m]) => h('option', { value: k }, ui.option(m))));
   model.value = api.getModel();
   const used = h('p', { class: 'hint' });
-  const btns = h('div', { class: 'row' });
+  const btns = h('div', { class: 'row' }), share = h('div', {});
   let ctl; // lượt thử khóa đang chạy
   const draw = () => {
     const has = !!api.getKey();
     used.replaceChildren(...(has ? [ui.used()].flat() : []));
-    btns.replaceChildren(h('button', { class: 'primary', onclick: test }, has ? 'Thử khóa' : 'Lưu và thử'), ...(has ? [h('button', { class: 'danger', onclick: () => { ctl?.abort(); api.setKey(''); key.value = ''; note.textContent = api.getKey() ? 'Trình duyệt không cho xóa khóa. Hãy xóa dữ liệu của trang này trong cài đặt trình duyệt.' : 'Đã xóa khóa khỏi trình duyệt này.'; draw(); } }, 'Xóa khóa')] : []));
+    btns.replaceChildren(h('button', { class: 'primary', onclick: test }, has && !key.value.trim() ? 'Thử khóa' : 'Lưu và thử'), ...(has ? [h('button', { class: 'danger', onclick: () => { ctl?.abort(); api.setKey(''); key.value = ''; if (got) got.remove(); note.textContent = api.getKey() ? 'Trình duyệt không cho xóa khóa. Hãy xóa dữ liệu của trang này trong cài đặt trình duyệt.' : 'Đã xóa khóa khỏi trình duyệt này.'; draw(); } }, 'Xóa khóa')] : []));
+    share.replaceChildren(...(has && id === 'google' ? [shareKey()] : []));
     key.placeholder = has ? 'Đã lưu khóa. Dán khóa mới nếu muốn thay.' : ui.hold;
   };
   async function test(e) {
-    const fresh = key.value.trim();
+    const fresh = readLink(key.value); // dán cả link chuyển khóa cũng được
     if (!fresh && !api.getKey()) { note.textContent = 'Dán khóa vào ô trước.'; return key.focus(); }
     // Khóa lạ thường là chép thiếu hoặc nhầm thứ khác; đừng gửi đi.
     if (fresh && !ui.valid(fresh)) { note.textContent = ui.wrong; return key.focus(); }
@@ -141,17 +166,22 @@ function aiSection() {
     if (fresh && api.getKey() !== before) extra = ' Khóa đã được đổi hoặc xóa ở tab khác nên khóa vừa dán chưa được lưu.';
     else if (fresh && a.keyOk) {
       api.setKey(fresh);
-      if (api.getKey() === fresh) { key.value = ''; setProvider(id); } else extra = ' Nhưng trình duyệt không cho lưu khóa. Tắt chế độ ẩn danh rồi thử lại.';
+      if (api.getKey() === fresh) { key.value = ''; setProvider(id); if (got) got.remove(); } else extra = ' Nhưng trình duyệt không cho lưu khóa. Tắt chế độ ẩn danh rồi thử lại.';
     } else if (fresh) extra = ' Khóa vừa dán chưa được lưu.';
     note.textContent = (a.error || 'Dùng được. Mở một bài và bấm "Phân tích bằng AI".') + extra;
     draw();
   }
+  if (sent) key.value = sent;
+  if (raw !== null && !sent) note.textContent = 'Link chuyển khóa bị thiếu hoặc hỏng. Hãy quét lại mã.';
   draw();
+  const old = google.getKey(), got = sent && h('div', { class: 'got-key' }, h('p', {}, h('b', {}, `Đã nhận khóa Google có đuôi ${tail(sent)}. `), old && old !== sent ? `Bấm "Lưu và thử" để thay khóa đang có trên máy này (${tail(old)}).` : 'Bấm "Lưu và thử" để dùng trên máy này.', getProvider() === 'claude' && ' App sẽ chuyển từ Claude sang Gemini.'),
+    h('p', {}, 'Chỉ bấm khi chính bạn vừa quét mã và đuôi khóa giống ở máy kia. Dùng khóa của người lạ thì họ có thể đọc được nội dung bạn gửi cho AI.'),
+    h('p', { class: 'hint' }, 'iPhone đã thêm app vào màn hình chính: app đó giữ khóa riêng. Bấm Chép khóa, mở app từ màn hình chính, vào Cài đặt → AI rồi dán. Sau đó chép một chữ khác để khóa không nằm lại trong bộ nhớ tạm.'), copyBtn('Chép khóa', sent));
   const box = h('section', { class: 'card', id: 's-ai' }, h('h2', {}, 'AI'),
     h('p', {}, 'Phân tích bài, làm sạch transcript và viết bài chỉ bằng một nút. ' + ui.about),
-    h('div', { class: 'field' }, h('label', { for: 's-provider' }, 'Dùng AI của'), who),
+    got, h('div', { class: 'field' }, h('label', { for: 's-provider' }, 'Dùng AI của'), who),
     h('div', { class: 'field' }, h('label', { for: 's-key' }, `Khóa API ${name}`), key, h('p', { class: 'hint' }, 'Khóa chỉ nằm trong trình duyệt này, không có trong file sao lưu. Ai dùng chung trình duyệt này đều có thể lấy được khóa.')),
-    btns, note,
+    btns, note, share,
     h('div', { class: 'field' }, h('label', { for: 's-model' }, ui.models), model), used,
     h('details', { open: !api.getKey() }, h('summary', {}, 'Cách lấy khóa'), h('ol', {}, ui.steps().map(x => h('li', {}, ...x)),
       h('li', {}, 'Chép khóa, dán vào ô trên. Đừng gửi khóa cho ai, kể cả trong khung chat với AI.'))));

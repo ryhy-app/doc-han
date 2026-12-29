@@ -11,6 +11,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
   <script>
+    // Link chuyển khóa: cất khóa vào bộ nhớ và xóa khỏi thanh địa chỉ trước khi tải bất cứ thứ gì (js/keylink.js đọc tiếp).
+    if (location.hash.indexOf('#khoa=') === 0) { window.sentKey = location.hash; history.replaceState(null, '', '#/settings/ai'); }
     // Đặt màu nền trước khi vẽ để không bị chớp sáng.
     try { var t = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t; } catch (e) {}
   </script>

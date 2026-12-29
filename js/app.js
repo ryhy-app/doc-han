@@ -12,6 +12,7 @@ import { reader } from './reader.js';
 import { review, quiz, drill, sync } from './practice.js';
 import { dictation } from './dictation.js';
 import { words, settings } from './more.js';
+import { catchKey } from './keylink.js';
 
 const PAGES = {
   '': library, explore, trash, journal, new: () => editor(), song: () => editor(null, 'song'), edit: editor, read: reader, drill, write: dictation, sync, review, quiz, words, settings,
@@ -19,6 +20,7 @@ const PAGES = {
 const TAB = { review: 'review', quiz: 'review', words: 'words', journal: 'journal', settings: 'settings' };
 
 page.route = () => {
+  catchKey();
   page.cleanup(); page.cleanup = () => {};
   clearToast();
   const [, name = '', ...args] = location.hash.split('/');

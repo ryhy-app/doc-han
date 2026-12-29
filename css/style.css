@@ -357,3 +357,7 @@ td select { min-width: 8rem; }
 }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.share-key { margin-top: 10px; }
+.qr { width: max-content; max-width: 100%; padding: 16px; border-radius: 12px; background: #fff; } /* nền trắng để camera đọc được trên giao diện tối */
+.qr img, .qr canvas { max-width: 100%; height: auto; }
+.got-key { padding: 12px 14px; margin-bottom: 14px; border: 1px solid var(--accent, currentColor); border-radius: 12px; }

@@ -33,7 +33,7 @@ Mở http://localhost:8080. Không mở trực tiếp `index.html` vì trình du
 - **Quản lý:** mức thuộc của từng từ dùng chung cho mọi bài, ghi chú, ghép/tách từ, nhãn, nhật ký học, thùng rác 30 ngày, sao lưu, thêm vài bài từ file sao lưu mà không đụng dữ liệu đang có, sắp thứ tự bài bằng nút ↑ ↓, xuất Anki.
 - **Dùng được khi mất mạng** sau lần mở đầu tiên (trừ YouTube, giọng trực tuyến, nét chữ và bản thu chưa tải).
 
-Bài và tiến độ nằm trong IndexedDB của trình duyệt. Khóa API nằm riêng trong localStorage, không có trong file sao lưu. App chỉ gọi ra ngoài khi bấm nút AI (gửi nội dung bài tới Google hoặc Anthropic, tùy bên bạn chọn; với khóa Google miễn phí, Google được dùng nội dung đó để cải thiện sản phẩm), khi phát YouTube, và tới jsDelivr khi nghe bản thu hoặc xem nét chữ (tên file chứa chữ đang xem). Giọng trực tuyến của trình duyệt gửi câu cần đọc tới hãng trình duyệt.
+Bài và tiến độ nằm trong IndexedDB của trình duyệt. Khóa API nằm riêng trong localStorage, không có trong file sao lưu. Cài đặt → AI → **Chuyển khóa sang máy khác** tạo mã QR để máy khác dùng cùng khóa Google; khóa nằm sau dấu `#` của link nên không gửi tới GitHub, nhưng ai có mã hay link đều dùng được khóa, và link có thể còn trong lịch sử trình duyệt của máy quét. App chỉ gọi ra ngoài khi bấm nút AI (gửi nội dung bài tới Google hoặc Anthropic, tùy bên bạn chọn; với khóa Google miễn phí, Google được dùng nội dung đó để cải thiện sản phẩm), khi phát YouTube, và tới jsDelivr khi nghe bản thu hoặc xem nét chữ (tên file chứa chữ đang xem). Giọng trực tuyến của trình duyệt gửi câu cần đọc tới hãng trình duyệt.
 
 ## Mã nguồn
 
@@ -50,6 +50,7 @@ Bài và tiến độ nằm trong IndexedDB của trình duyệt. Khóa API nằ
 | `js/analysis.js` | Prompt AI, đọc và kiểm tra kết quả |
 | `js/llm.js` | Chọn Gemini hay Claude |
 | `js/google.js` | Gọi Gemini API, khóa, đợi khi chạm giới hạn, câu báo lỗi |
+| `js/keylink.js` | Link và mã QR chuyển khóa Google sang máy khác |
 | `js/claude.js` | Gọi Claude API, khóa, ước tính tiền, câu báo lỗi |
 | `js/dict.js`, `js/gloss.js`, `js/gloss-yue.js` | Từ điển, tách từ, cách đọc, Hán Việt, nghĩa ngắn |
 | `js/study.js` | Mức thuộc, FSRS, tạo câu hỏi |
@@ -73,5 +74,6 @@ Chạy test: `node --test`
 - `data/dict-yue.txt`: [rime-cantonese](https://github.com/rime/rime-cantonese) (CC BY 4.0), [CC-Canto](https://cantonese.org/) và CC-CEDICT Cantonese Readings (CC BY-SA 3.0), đã gộp và chỉnh sửa.
 - `data/hanviet.txt`: [hanviet-pinyin-wordlist](https://github.com/ph0ngp/hanviet-pinyin-wordlist), MIT.
 - Bản thu: [audio-cmn](https://github.com/hugolpz/audio-cmn) (Yue Tan, Chen Wang), CC BY-SA.
+- Mã QR: [QRCode.js](https://github.com/davidshimjs/qrcodejs), MIT.
 - Nét chữ: [Hanzi Writer](https://github.com/chanind/hanzi-writer), MIT; dữ liệu từ Make Me a Hanzi, Arphic Public License.
 - [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary), [jieba](https://github.com/fxsjy/jieba), [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), MIT.
