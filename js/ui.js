@@ -88,20 +88,21 @@ export async function setStatus(w, status, ctx) {
 const NAMES = { learning: 'Đang học', known: 'Đã thuộc', ignored: 'Bỏ qua', new: 'Xóa khỏi sổ' };
 /** Đổi mức thuộc của nhiều từ một lượt. picks: Map từ → ngữ cảnh. Trả về Map các bản cũ để hoàn tác. */
 async function setMany(picks, status) {
-  const was = await store.patchWords([...picks.keys()], (w, cur) => {
-    if (status === 'new') return false;
+  const now = new Map(), was = await store.patchWords([...picks.keys()], (w, cur) => {
+    if (status === 'new') { now.set(w, null); return false; }
     if (cur?.status === status) return null;
     const rec = cur ? { ...cur, status } : study.newWord(w, status, picks.get(w));
     if (status === 'learning' && !rec.card) rec.card = study.newWord(w, status).card;
+    now.set(w, rec);
     return rec;
   });
   const added = status === 'learning' ? [...was.values()].filter(x => !x).length : 0;
   if (added) store.bump({ add: added });
   refreshDue();
   return { was, undo: async () => {
-    // Từ nào vừa được đổi tiếp sang mức khác thì giữ nguyên lần đổi sau.
-    await store.patchWords([...was.keys()], (w, cur) => ((cur?.status || 'new') === status ? was.get(w) || false : null));
-    if (added) store.bump({ add: -added });
+    // Từ nào vừa được đổi tiếp thì giữ nguyên lần đổi sau.
+    const back = await store.revertWords(was, now), gone = status === 'learning' ? [...back.keys()].filter(w => !was.get(w)).length : 0;
+    if (gone) store.bump({ add: -gone });
     refreshDue();
   } };
 }
@@ -111,22 +112,24 @@ async function setMany(picks, status) {
  */
 export function bulkBar(picks, { done, note = () => '', extra = [] }) {
   const count = h('b', { role: 'status' });
+  let busy = false;
   const run = async status => {
-    const n = picks.size;
+    const mine = new Map(picks), n = mine.size; // chép riêng: trong lúc ghi có thể chọn thêm hoặc bỏ chọn
     if (status === 'new' && !confirm(`Xóa ${n} từ khỏi sổ? Tiến độ ôn và ghi chú của các từ này cũng bị xóa.`)) return;
-    btns.forEach(b => { b.disabled = true; });
+    busy = true;
+    el.draw();
     try {
-      const { was, undo } = await setMany(picks, status);
-      picks.clear();
+      const { was, undo } = await setMany(mine, status);
+      mine.forEach((_, w) => picks.delete(w));
       done();
       if (!was.size) toast(status === 'new' ? 'Các từ này chưa có trong sổ.' : `Các từ này đã ở mức "${NAMES[status]}" sẵn rồi.`);
       else toast(status === 'new' ? `Đã xóa ${was.size} từ khỏi sổ.` : `Đã chuyển ${was.size} từ sang "${NAMES[status]}".`, 'Hoàn tác', async () => { await undo(); done(); });
-    } catch (e) { console.error(e); toast('Trình duyệt không lưu được. Chưa từ nào bị đổi.'); }
+    } catch (e) { console.error(e); toast('Trình duyệt không lưu được. Chưa từ nào bị đổi.'); } finally { busy = false; }
     el.draw();
   };
   const btns = Object.entries(NAMES).map(([k, t]) => h('button', { 'data-to': k, class: k === 'new' ? 'danger' : null, onclick: () => run(k) }, t));
   const el = h('div', { class: 'card bulk', role: 'group', 'aria-label': 'Đổi mức thuộc các từ đã chọn' }, h('div', { class: 'row' }, count, extra), h('div', { class: 'row to' }, btns));
-  el.draw = () => { count.textContent = (picks.size ? `Đã chọn ${picks.size} từ` : 'Chưa chọn từ nào') + note(); btns.forEach(b => { b.disabled = !picks.size; }); };
+  el.draw = () => { count.textContent = (picks.size ? `Đã chọn ${picks.size} từ` : 'Chưa chọn từ nào') + note(); btns.forEach(b => { b.disabled = busy || !picks.size; }); };
   el.draw();
   return el;
 }
@@ -192,21 +195,21 @@ export const loadYue = once('dict-yue.txt', t => { dict.loadYue(t); study.dropTo
  * Khối chạy AI: nút, dòng trạng thái và nút Dừng. job nhận { signal, status } và trả về câu báo kết quả.
  * Chưa có khóa thì nút dẫn sang Cài đặt. Rời trang là dừng.
  */
-let aiOn = false; // mỗi lúc chỉ một việc AI, để không trả tiền cho kết quả sẽ bị bỏ
+let aiOn = null; // mỗi lúc chỉ một việc AI, để không trả tiền cho kết quả sẽ bị bỏ
 export function aiRunner(label, job, hint) {
   const note = h('p', { class: 'hint', role: 'status' }, hint || '');
   const box = h('div', { class: 'airun' });
   const idle = () => box.replaceChildren(getKey() ? h('button', { type: 'button', class: 'primary', onclick: start }, label) : h('a', { class: 'btn primary', href: '#/settings/ai' }, 'Bật AI trong Cài đặt'), note);
   async function start() {
     if (aiOn) { note.textContent = 'AI đang làm một việc khác. Đợi xong hoặc bấm Dừng ở việc đó trước.'; return; }
-    aiOn = true;
-    const ctl = new AbortController(), leave = page.cleanup;
-    box.stop = () => ctl.abort();
-    page.cleanup = () => { ctl.abort(); leave(); };
+    const ctl = aiOn = new AbortController(), leave = page.cleanup;
+    // Gọi từ ngoài (chọn sang đoạn khác): nhả chỗ ngay để đoạn mới chạy được.
+    box.stop = () => { ctl.abort(); if (aiOn === ctl) aiOn = null; };
+    page.cleanup = () => { box.stop?.(); leave(); };
     box.replaceChildren(h('button', { type: 'button', onclick: () => ctl.abort() }, 'Dừng'), h('span', { class: 'spin', 'aria-hidden': 'true' }), note);
     note.textContent = `${aiName()} đang đọc và suy nghĩ…`;
     try { note.textContent = await job({ signal: ctl.signal, status: t => { note.textContent = t; } }) || ''; }
-    catch (e) { console.error(e); note.textContent = `Có lỗi: ${e.message}`; } finally { aiOn = false; }
+    catch (e) { console.error(e); note.textContent = `Có lỗi: ${e.message}`; } finally { if (aiOn === ctl) aiOn = null; box.stop = null; }
     idle();
   }
   idle();
@@ -223,7 +226,7 @@ export function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export async function backup() {
-  download(`doc-han-${store.dayKey()}.json`, store.exportData(), 'application/json');
+  download(`doc-han-${store.dayKey()}.json`, await store.exportData(), 'application/json');
   await store.saveSettings({ lastBackup: Date.now() });
 }
 export const missing = () => view.replaceChildren(h('div', { class: 'empty' }, h('h1', {}, 'Không tìm thấy bài này'), h('a', { class: 'btn', href: '#/' }, 'Về thư viện')));

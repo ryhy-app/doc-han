@@ -164,11 +164,14 @@ export function drill(id) {
   const go = d => { if (list[at + d]) { stopRec(true); at += d; shown = false; freeClip(); draw(); play(); } };
 
   function stopRec(drop) { if (rec?.state === 'recording') { rec.drop = drop; rec.stop(); } }
+  let asking = false; // đang chờ quyền dùng micro
   async function record() {
+    if (asking) return;
     if (rec?.state === 'recording') return stopRec();
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('Trình duyệt chỉ cho thu âm khi mở app qua localhost hoặc https.');
     media.stopSpeech(); video?.pause();
-    try { stream ||= await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('Chưa được phép dùng micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép.'); }
+    asking = true;
+    try { stream ||= await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('Chưa được phép dùng micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép.'); } finally { asking = false; }
     if (gone) return release(); // rời trang trong lúc hộp hỏi quyền đang mở
     const parts = [];
     rec = new MediaRecorder(stream); // để trình duyệt tự chọn định dạng (webm hoặc mp4)
@@ -195,7 +198,7 @@ export function drill(id) {
     if (focus) card.querySelector(`[data-k="${focus}"]`)?.focus();
   }
   const keys = e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.repeat && e.key === 'r')) return;
     const f = { ' ': () => play(), Enter: () => { shown = !shown; draw(); }, ArrowLeft: () => go(-1), ArrowRight: () => go(1), r: record }[e.key];
     if (f && !(/BUTTON|^A$|AUDIO/.test(e.target.tagName) && (e.key === ' ' || e.key === 'Enter'))) { e.preventDefault(); f(); }
   };
@@ -267,7 +270,7 @@ export function sync(id) {
   const caps = h('textarea', { id: 'f-caps', rows: 5, lang: 'zh', placeholder: '0:05\n大家好…\n0:09\n今天我们…' }), note = h('p', { role: 'status' });
   const file = h('input', { type: 'file', id: 'f-capfile', accept: '.srt,.vtt,.lrc,.txt,text/plain', onchange: async () => { if (file.files[0]) { caps.value = await file.files[0].text(); auto(); } } });
   async function auto() {
-    const rows = parseCaptions(caps.value);
+    const rows = parseCaptions(caps.value, l.kind === 'song');
     if (!rows.length) { note.textContent = !caps.value.trim() ? 'Dán bản chép lời vào ô trên trước.' : /\p{Script=Han}/u.test(caps.value) ? 'Chưa thấy mốc thời gian như 0:05. Khi bôi đen trên YouTube, hãy chép cả cột thời gian.' : 'Bản chép này không có chữ Hán. Trong khung bản chép lời của YouTube, chọn ngôn ngữ là tiếng Trung.'; return caps.focus(); }
     const r = align(l.sentences, rows, { song: l.kind === 'song', same: dict.simplify });
     if (r.rate < 0.3) { note.textContent = `Chỉ khớp được ${pct(r.rate)} số chữ nên chưa lưu. Kiểm tra xem bản chép có đúng của video này không.`; return; }

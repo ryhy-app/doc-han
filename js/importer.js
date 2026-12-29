@@ -30,14 +30,14 @@ function splitSentences(s) {
 
 const LABEL = /^([\p{L}\p{N}][\p{L}\p{N} ·]{0,11})\s*[:：]\s*(?=\S)/u;
 
-/** Chỉ coi "X:" là người nói khi nhãn là chữ cái đơn hoặc phần lớn các dòng đều có nhãn. */
-function takeSpeakers(rows) {
+/** Chỉ coi "X:" là người nói khi nhãn là chữ cái đơn, tên đã biết (names), hoặc phần lớn các dòng đều có nhãn. */
+function takeSpeakers(rows, names) {
   const labels = rows.map(r => r.text.match(LABEL)?.[1].trim());
   const n = labels.filter(Boolean).length;
   const dialogue = n >= 2 && n / rows.length >= 0.5;
   rows.forEach((r, i) => {
     const l = labels[i];
-    if (l && (dialogue || /^[A-Z]$/i.test(l))) {
+    if (l && (dialogue || /^[A-Z]$/i.test(l) || names.includes(l))) {
       r.speaker = l;
       r.text = r.text.replace(LABEL, '');
     }
@@ -65,18 +65,18 @@ export function parseCues(lines) {
 
 export function parseClock(lines) {
   const rows = [];
-  let cur = null;
+  let cur = null, para = 0; // para: khổ, ngăn bằng dòng trống
   for (const raw of lines) {
     const line = raw.trim();
-    if (!line) continue;
+    if (!line) { if (rows.at(-1)?.para === para) para++; continue; }
     const m = line.match(TIME_LINE), u = line.match(UNTIMED);
     let rest = line;
     if (u) {
-      cur = { start: null, end: null, parts: [] };
+      cur = { start: null, end: null, para, parts: [] };
       rows.push(cur);
       rest = u[1];
     } else if (m) {
-      cur = { start: secs(...m.slice(1, 5)), end: null, parts: [] };
+      cur = { start: secs(...m.slice(1, 5)), end: null, para, parts: [] };
       rows.push(cur);
       rest = m[5];
     }
@@ -86,24 +86,41 @@ export function parseClock(lines) {
   }
   return rows.map(r => {
     const [text, vi] = splitVi(r.parts.join(' '));
-    return { start: r.start, end: r.end, text, vi };
+    return { start: r.start, end: r.end, para: r.para, text, vi };
   });
 }
 
-export function parseText(input) {
+const STAMP = /\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g;
+const STAMPS = /^((?:\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]\s*)+)(.*)$/;
+const META = /^\[([a-z#]+)\s*:(.*)\]$/i;
+export const isStamped = l => STAMPS.test(l);
+/** Tách các dòng [ti:…], [offset:…] của LRC ra khỏi nội dung. */
+export function takeMeta(lines) {
+  const meta = {};
+  return { meta, lines: lines.filter(l => { const m = l.match(META); if (m) meta[m[1].toLowerCase()] = m[2].trim(); return !m; }) };
+}
+/** [00:10.00][01:20.00]lời: một dòng dùng cho nhiều thời điểm. lrc: [mm:ss:xx] là phút:giây:phần trăm, đổi thành [mm:ss.xx] để không bị hiểu là giờ:phút:giây. */
+export const spreadStamps = (lines, lrc) => lines.flatMap(l => {
+  const m = l.match(STAMPS);
+  return m ? m[1].match(STAMP).map(s => (lrc ? s.replace(/^\[(\d+):(\d+):(\d+)\]$/, '[$1:$2.$3]') : s) + stripTags(m[2])) : [l];
+});
+
+/** names: tên người nói đã biết (khi sửa bài đã lưu). */
+export function parseText(input, names = []) {
   const lines = input.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n');
   const nonEmpty = lines.filter(l => l.trim());
+  const cues = lines.some(l => CUE.test(l));
   let rows;
-  if (lines.some(l => CUE.test(l))) rows = parseCues(lines);
+  if (cues) rows = parseCues(lines);
   else if (nonEmpty.length && nonEmpty.filter(l => TIME_LINE.test(l.trim()) || UNTIMED.test(l.trim())).length >= Math.max(nonEmpty.length === 1 && /^\s*\[/.test(nonEmpty[0]) ? 1 : 2, nonEmpty.length * 0.25)) rows = parseClock(lines);
   else rows = nonEmpty.map(l => { const [text, vi] = splitVi(l); return { text, vi, start: null, end: null }; });
 
   // Dòng chỉ có mốc đánh dấu lúc câu trước kết thúc, nên tính trước khi bỏ dòng trống.
   rows.forEach((r, i) => { if (r.start !== null && r.end === null && rows[i + 1] && !rows[i + 1].text) r.end = rows[i + 1].start; });
   rows = rows.filter(r => hasHan(r.text));
-  // Phụ đề tự động của YouTube hay lặp lại nguyên dòng trước.
-  rows = rows.filter((r, i) => !(r.start !== null && i && rows[i - 1].text === r.text));
-  takeSpeakers(rows);
+  // Phụ đề tự động (SRT/VTT) của YouTube hay lặp lại nguyên dòng trước, nối liền nhau. Chỗ khác thì câu lặp là lời nói thật.
+  if (cues) rows = rows.filter((r, i) => !(i && rows[i - 1].text === r.text && r.start - rows[i - 1].end < 0.1));
+  takeSpeakers(rows, names);
   rows.forEach((r, i) => {
     if (r.start !== null && r.end === null) r.end = rows[i + 1]?.start ?? r.start + 5;
   });

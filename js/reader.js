@@ -42,7 +42,7 @@ export function reader(id, jump) {
   }
   let cutting = false, sel = null, video = null, only = -1, playing = false, run = 0, loop = false;
 
-  const lines = h('div', { onclick: pick, onpointerdown: grab, oncontextmenu: e => { if (drag?.on) e.preventDefault(); }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.tok')) { e.preventDefault(); pick(e); } } });
+  const lines = h('div', { onclick: pick, onpointerdown: grab, oncontextmenu: e => { if (drag?.on || eaten) e.preventDefault(); }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.tok')) { e.preventDefault(); pick(e); } } });
   const panel = h('aside', { class: 'card panel idle', 'aria-label': 'Chi tiết từ' });
   const root = h('div', { class: l.youtube ? 'reader vid' : 'reader' });
   const stats = h('div', { class: 'meta' });
@@ -291,7 +291,7 @@ export function reader(id, jump) {
    * Chọn một đoạn chữ. Chuột: kéo từ từ đầu tới từ cuối. Cảm ứng: chạm giữ rồi kéo (kéo ngay vẫn là cuộn trang);
    * giữ rồi thả tại chỗ thì lấy cả câu. Đang ở chế độ chọn nhiều từ thì kéo sẽ chọn các từ đi qua.
    */
-  let range = null, drag = null, eaten = false; // range: { a: [câu, từ], b: [câu, từ] }
+  let range = null, drag = null, eaten = false, eatTimer = 0; // range: { a: [câu, từ], b: [câu, từ] }
   const before = (p, q) => p[0] - q[0] || p[1] - q[1];
   const spot = tok => [+tok.closest('.line').dataset.i, +tok.dataset.n];
   /** Từ nằm dưới con trỏ; rơi vào khoảng trống hoặc dấu câu thì lấy từ gần nhất cùng câu. */
@@ -311,16 +311,19 @@ export function reader(id, jump) {
     lines.querySelectorAll('.tok').forEach(t => { const p = r && spot(t); t.classList.toggle('inrange', !!r && before(r.a, p) <= 0 && before(p, r.b) <= 0); });
   }
   function grab(e) {
+    eaten = false; // chạm lần mới
     if (drag || e.button || !e.isPrimary || !e.target.closest('.zh')) return;
     const mouse = e.pointerType === 'mouse', first = tokAt(e.clientX, e.clientY);
     if (!first) return;
     const from = spot(first), ctl = new AbortController(), opt = { signal: ctl.signal };
     const me = drag = { on: false, r: null };
     const to = p => { me.r = before(from, p) <= 0 ? { a: from, b: p } : { a: p, b: from }; paintRange(me.r); };
-    const end = () => { clearTimeout(timer); ctl.abort(); drag = null; };
+    const end = () => { clearTimeout(timer); ctl.abort(); drag = null; }, drop = () => { end(); paintRange(range); };
+    me.drop = drop;
     const timer = mouse ? 0 : setTimeout(() => { me.on = true; navigator.vibrate?.(15); to(from); }, 380);
     addEventListener('pointermove', v => {
       if (v.pointerId !== e.pointerId) return;
+      if (mouse && !(v.buttons & 1)) return drop(); // đã thả chuột ở ngoài trang hoặc trên khung video
       if (!me.on && !mouse) { if (Math.hypot(v.clientX - e.clientX, v.clientY - e.clientY) > 10) end(); return; }
       const t = tokAt(v.clientX, v.clientY);
       if (!t || (!me.on && !before(spot(t), from))) return;
@@ -329,7 +332,8 @@ export function reader(id, jump) {
     }, opt);
     // Đang chọn thì trang không cuộn theo ngón tay.
     addEventListener('touchmove', v => { if (me.on && v.cancelable) v.preventDefault(); }, { ...opt, passive: false });
-    addEventListener('pointercancel', () => { end(); paintRange(range); }, opt);
+    addEventListener('pointercancel', v => { if (v.pointerId === e.pointerId) drop(); }, opt);
+    addEventListener('blur', drop, opt);
     addEventListener('pointerup', v => {
       if (v.pointerId !== e.pointerId) return;
       end();
@@ -337,7 +341,8 @@ export function reader(id, jump) {
       const still = !before(me.r.a, me.r.b);
       if (still && mouse) return paintRange(range); // kéo đi rồi quay về chỗ cũ: coi như bấm vào từ đó
       eaten = true; // cú bấm đi kèm lúc thả tay không được tính là tra từ
-      setTimeout(() => { eaten = false; }, 80);
+      clearTimeout(eatTimer);
+      eatTimer = setTimeout(() => { eaten = false; }, 400); // máy chậm thì cú bấm tới trễ
       if (bar) {
         eachTok(me.r, (i, t) => { if (!picks.has(t.w)) picks.set(t.w, ctxOf(i, t)); });
         paintRange(null);
@@ -351,7 +356,10 @@ export function reader(id, jump) {
   }
   /** Mở rộng ra trọn các câu chạm tới. */
   const whole = r => ({ a: [r.a[0], tokens[r.a[0]].findIndex(t => t.w)], b: [r.b[0], tokens[r.b[0]].findLastIndex(t => t.w)] });
+  /** Khung bên cạnh sắp vẽ lại: rời ô đang gõ để ghi chú kịp lưu. */
+  const leaveField = () => { if (panel.contains(document.activeElement)) document.activeElement.blur(); };
   function showRange(r) {
+    leaveField();
     trRun?.stop?.();
     sel = null; range = r;
     mark();
@@ -421,7 +429,7 @@ export function reader(id, jump) {
     ].filter(Boolean));
     panel.scrollTop = 0;
   }
-  function openWord(i, n) { trRun?.stop?.(); range = null; sel = { i, n }; mark(); drawPanel(); }
+  function openWord(i, n) { leaveField(); trRun?.stop?.(); range = null; sel = { i, n }; mark(); drawPanel(); }
   function mark() {
     paintRange(range);
     lines.querySelectorAll('.tok.sel').forEach(x => x.classList.remove('sel'));
@@ -498,7 +506,8 @@ export function reader(id, jump) {
       return await edit(o => { o.sentences[i].speaker = next; }) && drawLines();
     }
     const tok = e.target.closest('.tok');
-    if (!tok || eaten) return;
+    if (eaten) { eaten = false; return; }
+    if (!tok) return;
     if (bar) {
       const w = tok.dataset.w;
       if (!picks.delete(w)) picks.set(w, ctxOf(i, tokens[i][+tok.dataset.n]));
@@ -511,7 +520,7 @@ export function reader(id, jump) {
 
   function closePanel() {
     const back = sel && panel.contains(document.activeElement) && lines.querySelector(`[data-i="${sel.i}"] [data-n="${sel.n}"]`);
-    if (panel.contains(document.activeElement)) document.activeElement.blur(); // để ô đang gõ kịp lưu
+    leaveField();
     trRun?.stop?.(); trRun = null; range = null;
     sel = null; mark(); panel.classList.add('idle'); root.classList.remove('open'); idlePanel();
     if (back) back.focus({ preventScroll: true });
@@ -529,13 +538,18 @@ export function reader(id, jump) {
     const ck = c => (lang ? 'yue:' : '') + c; // khóa tra của một chữ trong bài này
     const fits = r => !!t.p && ai.samePinyin(dict.pinyin(r.p), dict.pinyin(t.p));
     const chars = [...word], next = tokens[i][n + 1];
-    const set = async s => { await setStatus(w, s, ctx); repaint(w); drawPanel(); };
+    const set = async s => {
+      const cur = state.words.get(w); // ô nghĩa và ghi chú lưu tại chỗ nên rec có thể đã cũ
+      if (s === 'new' && (cur?.card?.reps || own.value.trim() || note.value.trim()) && !confirm(`Đưa "${word}" về từ mới? Tiến độ ôn và ghi chú của từ này sẽ bị xóa.`)) return;
+      await setStatus(w, s, ctx); repaint(w); drawPanel();
+    };
     const btn = (s, name) => h('button', { 'data-st': s, 'aria-pressed': String((rec?.status || 'new') === s), onclick: () => set(s) }, name);
     // Lưu tại chỗ, không vẽ lại cả ô: vẽ lại sẽ làm mất ô ghi chú vừa bấm sang.
     const keep = async patch => {
       await store.patchWord(w, cur => ({ ...(cur || study.newWord(w, 'learning', ctx)), ...patch }));
       repaint(w); refreshDue();
       if (!sel || tokens[sel.i]?.[sel.n]?.w !== w) return; // đã chuyển sang từ khác
+      if (!panel.contains(note) && !panel.contains(document.activeElement)) return drawPanel(); // khung đã vẽ lại trước khi ghi xong
       panel.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === (state.words.get(w)?.status || 'new'))));
     };
     const own = h('input', { id: 'p-mean', value: rec?.meaning || '', placeholder: dict.shortMeaning(w), onchange: () => keep({ meaning: own.value.trim() }) });
@@ -606,10 +620,11 @@ export function reader(id, jump) {
     const ws = study.suggestWords(study.lessonStats(tokens, state.words), S().hsk);
     if (!ws.length) return toast('Bài này không còn từ mới để thêm.');
     const recs = ws.map(w => { const i = tokens.findIndex(r => r.some(t => t.w === w)); return study.newWord(w, 'learning', ctxOf(i, tokens[i].find(t => t.w === w))); });
-    await store.saveWords(recs);
+    const { added, undo } = await store.addWords(recs);
     after();
-    store.bump({ add: ws.length });
-    toast(`Đã thêm ${ws.map(dict.textOf).join('、')}`, 'Hoàn tác', async () => { await store.deleteWords(ws); after(); });
+    if (!added.length) return toast('Các từ này vừa được thêm ở tab khác.');
+    store.bump({ add: added.length });
+    toast(`Đã thêm ${added.map(dict.textOf).join('、')}`, 'Hoàn tác', async () => { const n = (await undo()).size; if (n) store.bump({ add: -n }); after(); });
   }
   /** Các câu khác trong thư viện có cùng từ này. */
   function seenBox(w, here) {
@@ -633,12 +648,13 @@ export function reader(id, jump) {
     const ws = study.lessonStats(part, state.words).by.new, where = onlyPage ? 'trang này' : 'cả bài';
     if (!ws.length) return toast(`Không còn từ mới nào trong ${where}.`);
     if (!confirm(`Đánh dấu ${ws.length} từ mới còn lại trong ${where} là đã thuộc?`)) return;
-    await store.saveWords(ws.map(w => study.newWord(w, 'known')));
+    const { added, undo } = await store.addWords(ws.map(w => study.newWord(w, 'known')));
     after();
-    toast(`Đã đánh dấu ${ws.length} từ.`, 'Hoàn tác', async () => { await store.deleteWords(ws); after(); });
+    if (!added.length) return toast('Các từ này vừa được thêm ở tab khác.');
+    toast(`Đã đánh dấu ${added.length} từ.`, 'Hoàn tác', async () => { await undo(); after(); });
   }
   const pageBtn = h('button', { onclick: () => restKnown(true) }, 'Từ mới trang này đã thuộc');
-  function after() { refreshDue(); if (!root.isConnected) return; drawLines(); drawStats(); sel ? drawPanel() : range ? drawRange() : idlePanel(); }
+  function after() { refreshDue(); if (!root.isConnected) return; drawLines(); drawStats(); sel ? drawPanel() : range ? trRun?.stop || drawRange() : idlePanel(); } // đang dịch thì đừng vẽ lại, sẽ mất nút Dừng
 
   root.append(h('div', {},
     h('div', { class: 'head', style: 'margin-bottom:.3rem' }, h('h1', { lang: zl }, l.title), h('div', { class: 'row' }, h('a', { class: 'btn', href: `#/drill/${id}` }, 'Luyện nghe nói'), h('a', { class: 'btn', href: `#/write/${id}` }, 'Chép chính tả'), l.youtube && h('a', { class: 'btn', href: `#/sync/${id}` }, l.sentences[0].start === null ? 'Tự khớp với video' : 'Khớp lại lời'), h('a', { class: 'btn', href: `#/edit/${id}` }, 'Sửa bài'))),
@@ -667,7 +683,7 @@ export function reader(id, jump) {
   } else media.voicesReady(lang).then(ok => { if (!ok && root.isConnected) toast(`Trình duyệt này chưa có giọng đọc tiếng ${lang ? 'Quảng' : 'Trung'}. Thử mở app bằng Microsoft Edge.`); });
   drawTools(); drawStats(); drawLines(); idlePanel();
   if (l.sentences[+jump]) { highlight(+jump); lines.querySelector(`.line[data-i="${+jump}"]`)?.scrollIntoView({ block: 'center' }); }
-  page.cleanup = () => { stop(); video?.destroy(); removeEventListener('keydown', onEsc); };
+  page.cleanup = () => { leaveField(); drag?.drop(); stop(); video?.destroy(); removeEventListener('keydown', onEsc); };
   const at = Date.now(), first = l.page;
   edit(x => { x.opened = at; x.page = first; });
 }

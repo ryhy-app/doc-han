@@ -1,5 +1,5 @@
 // Tự gắn mốc thời gian: so bản chép lời (có mốc, có thể sai chữ) với bài đã nạp (đúng chữ, chưa có mốc).
-import { hasHan, parseCues, parseClock, CUE, TIME_LINE } from './importer.js';
+import { hasHan, parseCues, parseClock, takeMeta, spreadStamps, CUE, TIME_LINE } from './importer.js';
 
 const UNIT = /\p{Script=Han}|\d|[a-z']+/giu;
 /** Đơn vị để so và để chữ chạy: mỗi chữ Hán, mỗi chữ số, mỗi từ Latin. Dấu câu không tính. */
@@ -7,18 +7,24 @@ export const units = text => text.match(UNIT) || [];
 /** Một chữ đọc lâu nhất bao nhiêu giây; phần dư của mốc coi là khoảng lặng. */
 const longest = song => (song ? 0.9 : 0.4);
 
-/** Bản chép lời dán từ YouTube, SRT/VTT hoặc LRC -> [{ start, end, text }] */
-export function parseCaptions(input) {
-  const lines = input.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n');
-  const vtt = lines.some(l => CUE.test(l));
+/** Bản chép lời dán từ YouTube, SRT/VTT hoặc LRC -> [{ start, end, text }]. song: bài hát, nên [00:12:34] là phút:giây:phần trăm. */
+export function parseCaptions(input, song) {
+  const all = takeMeta(input.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim())), { meta } = all;
+  let { lines } = all;
+  const vtt = lines.some(l => CUE.test(l)), offset = vtt ? 0 : (+meta.offset || 0) / 1000;
+  // Bài nói có thể ghi giờ:phút:giây; chỉ coi là LRC khi có dòng [ti:…] hoặc số cuối quá 59.
+  if (!vtt) lines = spreadStamps(lines, song || Object.keys(meta).length > 0 || lines.some(l => /\[\d+:\d+:[6-9]\d\]/.test(l)));
   if (!vtt && lines.filter(l => TIME_LINE.test(l.trim())).length < 2) return [];
   let rows = (vtt ? parseCues(lines) : parseClock(lines)).map(r => ({ ...r, text: r.text.replace(/[\[(（【][^\])）】]*[\])）】]/g, '') })); // [音乐]
+  rows = rows.filter(r => r.start !== null); // [--:--]
+  // YouTube chỉ hiện giây chẵn và luôn làm tròn xuống, nên bù lại một chút.
+  const whole = rows.every(r => Number.isInteger(r.start));
+  if (offset) rows.forEach(r => { r.start = Math.max(0, r.start - offset); });
   rows.sort((a, b) => a.start - b.start);
-  rows.forEach((r, i) => { const next = rows[i + 1]?.start ?? Infinity; r.end = Math.min(r.end ?? Infinity, next); if (r.end === Infinity) r.end = r.start + 5; });
+  rows.forEach((r, i) => { const next = rows.slice(i + 1).find(x => x.start > r.start)?.start ?? Infinity; r.end = Math.min(r.end ?? Infinity, next); if (r.end === Infinity) r.end = r.start + 5; });
   // Phụ đề tự động dạng VTT lặp lại nguyên dòng trước.
   rows = rows.filter((r, i) => hasHan(r.text) && !(vtt && i && rows[i - 1].text === r.text && r.start - rows[i - 1].end < 0.1));
-  // YouTube chỉ hiện giây chẵn và luôn làm tròn xuống, nên bù lại một chút.
-  if (rows.length && rows.every(r => Number.isInteger(r.start))) rows.forEach(r => { r.start += 0.3; r.end += 0.3; });
+  if (whole) rows.forEach(r => { r.start += 0.3; r.end += 0.3; });
   return rows.map(({ start, end, text }) => ({ start, end, text }));
 }
 

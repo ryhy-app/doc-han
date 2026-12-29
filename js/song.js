@@ -1,15 +1,10 @@
 // Lời bài hát (thường, LRC, SRT, transcript). Khác bài đọc: mỗi dòng là một câu, giữ các câu lặp, có khổ.
-import { hasHan, splitVi, stripTags, parseCues, parseClock, CUE, TIME_LINE, UNTIMED } from './importer.js';
+import { hasHan, splitVi, parseCues, parseClock, takeMeta, spreadStamps, isStamped, CUE, TIME_LINE, UNTIMED } from './importer.js';
 
-const STAMP = /\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g;
-const STAMPS = /^((?:\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]\s*)+)(.*)$/;
-const META = /^\[([a-z#]+)\s*:(.*)\]$/i;
-const CREDIT = /^(?:作?[词詞曲]|填[词詞]|[编編]曲|[词詞]曲|[制製]作人?|[监監][制製]|演唱|原唱|歌手|混音|[录錄]音|和[声聲]|吉他|[钢鋼]琴|[贝貝]斯|鼓|弦[乐樂]|出品|[发發]行|OP|SP|lyrics?|composer|arranger|producer)[^:：]{0,12}[:：]/i;
+// Sau tên việc chỉ nhận thêm chữ chỉ người hay việc, để không bỏ nhầm lời hát như "鼓起勇气对你说：…".
+const CREDIT = /^(?:作?[词詞曲]|填[词詞]|[编編]曲|[词詞]曲|[制製]作人?|[监監][制製]|演唱|原唱|歌手|混音|[录錄]音|和[声聲]|吉他|[钢鋼]琴|[贝貝]斯|鼓|弦[乐樂]|出品|[发發]行|(?:OP|SP|lyrics?|composer|arranger|producer)(?![a-z]))(?:[\sa-z./／、&＆,，·()（）-]|[师師手人者员員]|工程|[编編][写寫曲]|[设設][计計]|作?[词詞曲]|[制製]作|[监監][制製]|[录錄]音|混音|母[带帶]|[后後]期|[统統][筹籌]|[协協]力|[乐樂][队隊]|吉他|[钢鋼]琴|[贝貝]斯|鼓|弦[乐樂]|和[声聲]|公司|室|棚|[总總]|版[权權]|日期|[时時][间間]|方|助理){0,14}[:：]/i;
 const SECTION = /^[\[【(（<]?\s*(?:副歌|主歌|前奏|[间間]奏|尾奏|[桥橋]段|[导導]歌|重[复複]|verse|(?:pre-?)?chorus|bridge|intro|outro|hook|rap)\s*\d*\s*[\]】)）>]?\s*[:：]?$/i;
 const PART = /^[(（【\[]?(男女|女男|男|女|合|齐|齊|A|B)[)）】\]]?\s*[:：]\s*|^[(（【\[](男女|女男|男|女|合|齐|齊)[)）】\]]\s*/i;
-
-/** [03:20.5] với phút tới 3 chữ số; đổi [mm:ss:xx] thành [mm:ss.xx] để không bị hiểu là giờ:phút:giây. */
-const fixStamp = s => s.replace(/^\[(\d+):(\d+):(\d+)\]$/, '[$1:$2.$3]');
 
 function plainRows(lines) {
   const rows = [];
@@ -45,15 +40,10 @@ function timedRows(rows, offset) {
 
 /** -> { title, sentences } */
 export function parseSong(input) {
-  const meta = {};
-  let lines = input.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim()).filter(l => {
-    const m = l.match(META);
-    if (m) meta[m[1].toLowerCase()] = m[2].trim();
-    return !m;
-  });
-  const lrc = lines.some(l => STAMPS.test(l) || UNTIMED.test(l));
-  // [00:10.00][01:20.00]lời: một dòng dùng cho nhiều thời điểm.
-  if (lrc) lines = lines.flatMap(l => { const m = l.match(STAMPS); return m ? m[1].match(STAMP).map(s => fixStamp(s) + stripTags(m[2])) : [l]; });
+  const all = takeMeta(input.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim())), { meta } = all;
+  let { lines } = all;
+  const lrc = lines.some(l => isStamped(l) || UNTIMED.test(l));
+  if (lrc) lines = spreadStamps(lines, true);
   const full = lines.filter(Boolean);
 
   let rows;
@@ -70,6 +60,8 @@ export function parseSong(input) {
     if ((r.para ?? 0) !== last) { last = r.para ?? 0; para++; }
     sentences.push({ speaker: m ? m[1] || m[2] : '', start: r.start, end: r.end, para, text, vi: r.vi || '' });
   }
+  // File có mốc cách dòng đều, sau câu nào cũng có dòng trống: đó không phải là khổ.
+  if (sentences.length > 2 && sentences[0].start !== null && para === sentences.length - 1) sentences.forEach(s => { s.para = 0; });
   return { title: [meta.ti, meta.ar].filter(Boolean).join(' – '), sentences };
 }
 
@@ -85,7 +77,7 @@ export function songToText(sentences) {
     const next = sentences[i + 1];
     out.push((s.start !== null ? stamp(s.start) : some ? '[--:--]' : '') + (s.speaker ? `${s.speaker}: ` : '') + s.text + (s.vi ? ` | ${s.vi}` : ''));
     if (s.start !== null && s.end !== next?.start) out.push(stamp(s.end));
-    if (s.start === null && next && next.para !== s.para) out.push('');
+    if (next && next.para !== s.para) out.push('');
   });
   return out.join('\n');
 }

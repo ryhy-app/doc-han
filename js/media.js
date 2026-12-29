@@ -121,7 +121,7 @@ export class Video {
               if (this.playing) onTime?.(this.smooth(t)); else if (moved) onTime?.(t);
             }, 80);
           },
-          onStateChange: e => { if (this.dead) return; if (e.data === 1) this.playing = true; else this.halt(); this.seen = null; back(); onState?.(this.playing); },
+          onStateChange: e => { if (this.dead) return; if (e.data === 1 && performance.now() < (this.hush || 0)) { this.hush = 0; return this.player.pauseVideo(); } if (e.data === 1) this.playing = true; else this.halt(); if (e.data === 3) this.going = true; else if (e.data === 0 || e.data === 2) this.going = false; this.seen = null; back(); onState?.(this.playing); },
           onError: e => this.dead || onError([101, 150].includes(e.data)
             ? 'Chủ video không cho phát ngoài YouTube. Bạn vẫn đọc và nghe bằng giọng máy được.'
             : 'YouTube không phát được video này. Kiểm tra lại link.'),
@@ -134,11 +134,13 @@ export class Video {
     this.until = until;
     this.from = from;
     this.jump(from);
+    this.going = true; // đã bảo phát, có thể còn đang tải
+    this.hush = 0;
     this.player.playVideo();
   }
   halt() { if (this.playing) this.haltAt = performance.now(); this.playing = false; }
   jump(t) { this.wait = performance.now() + 2000; this.stale = this.time; this.seen = null; this.player.seekTo(t, true); }
-  toggle() { if (this.ready) { this.until = null; this.wait = 0; this.playing ? this.player.pauseVideo() : this.player.playVideo(); } }
+  toggle() { if (this.ready) { this.until = null; this.wait = 0; if (this.playing) this.player.pauseVideo(); else if (this.player.getPlayerState?.() === 3) this.pause(); else { this.going = true; this.hush = 0; this.player.playVideo(); } } }
   /** YouTube chỉ báo giờ vài lần mỗi giây; tự đếm tiếp ở giữa để chữ chạy đều. */
   smooth(t) {
     const now = performance.now(), r = this.player.getPlaybackRate?.() || 1, run = () => this.base + Math.min(0.6, (now - this.seenAt) / 1000) * this.speed;
@@ -149,7 +151,7 @@ export class Video {
   }
   get time() { return this.player?.getCurrentTime?.() || 0; }
   seek(t) { if (this.ready) this.player.seekTo(Math.max(0, t), true); }
-  pause() { this.pending = null; this.until = null; this.wait = 0; if (this.ready && this.playing) { this.halt(); this.player.pauseVideo(); } }
+  pause() { this.pending = null; this.until = null; this.wait = 0; if (this.ready && (this.playing || this.going)) { if (!this.playing) this.hush = performance.now() + 3000; /* đang tải: YouTube có thể bỏ qua lệnh dừng rồi mới phát */ this.halt(); this.going = false; this.player.pauseVideo(); } }
   rate(r) { this.player?.setPlaybackRate?.(r); }
   destroy() { this.dead = true; removeEventListener('blur', this.onBlur); clearInterval(this.timer); this.player?.destroy?.(); }
 }

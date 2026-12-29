@@ -20,7 +20,8 @@ export function editor(id, kind) {
   lang.value = old?.lang || 'cmn';
   if (old) lang.dataset.touched = 1;
   const yue = () => lang.value === 'yue';
-  const parse = t => (song ? parseSong(t) : { title: '', sentences: parseText(t) });
+  const names = [...new Set(old?.sentences.map(s => s.speaker).filter(Boolean))];
+  const parse = t => (song ? parseSong(t) : { title: '', sentences: parseText(t, names) });
   const title = h('input', { id: 'f-title', value: old?.title || '', placeholder: 'Để trống sẽ lấy câu đầu tiên' });
   const yt = h('input', { id: 'f-yt', value: old?.youtube ? `https://youtu.be/${old.youtube}` : '', placeholder: 'https://www.youtube.com/watch?v=…', inputmode: 'url' });
   const tags = h('input', { id: 'f-tags', value: old?.tags.join(', ') || '', placeholder: song ? 'ballad, HSK4' : 'podcast, HSK4' });
@@ -52,7 +53,7 @@ export function editor(id, kind) {
     e.preventDefault();
     if (saving) return;
     saving = true;
-    try { await commit(); } finally { saving = false; }
+    try { await commit(); } catch (err) { console.error(err); toast('Trình duyệt không lưu được bài, có thể do hết chỗ trống trên ổ đĩa. Nội dung vẫn còn ở đây: dọn bớt ổ đĩa rồi bấm lưu lại.'); } finally { saving = false; }
   }
   async function commit() {
     const now = { title: title.value, youtube: yt.value, tags: tags.value, lang: lang.value, sentences: text.value };

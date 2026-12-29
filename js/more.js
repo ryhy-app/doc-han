@@ -60,7 +60,10 @@ export function words() {
     more.textContent = !rows.length ? 'Không có từ nào.' : rows.length > 200 ? `Đang hiện 200 trong ${rows.length} từ. Tìm kiếm để thu hẹp.` : `${rows.length} từ`;
   }
   function statusSelect(r) {
-    const el = h('select', { 'aria-label': `Mức thuộc của ${dict.textOf(r.w)}`, onchange: async () => { await setStatus(r.w, el.value); draw(); } }, [['learning', 'Đang học'], ['known', 'Đã thuộc'], ['ignored', 'Bỏ qua'], ['new', 'Xóa khỏi sổ']].map(([v, t]) => h('option', { value: v }, t)));
+    const el = h('select', { 'aria-label': `Mức thuộc của ${dict.textOf(r.w)}`, onchange: async () => {
+      if (el.value === 'new' && !confirm(`Xóa "${dict.textOf(r.w)}" khỏi sổ? Tiến độ ôn và ghi chú của từ này cũng bị xóa.`)) { el.value = r.status; return; }
+      await setStatus(r.w, el.value); draw();
+    } }, [['learning', 'Đang học'], ['known', 'Đã thuộc'], ['ignored', 'Bỏ qua'], ['new', 'Xóa khỏi sổ']].map(([v, t]) => h('option', { value: v }, t)));
     el.value = r.status;
     return el;
   }
@@ -183,8 +186,9 @@ export function settings(part) {
     const ws = dict.hskWords(field, +level.value).filter(w => !state.words.has(w));
     if (!ws.length) return toast('Các từ này đã có trong sổ của bạn.');
     if (!confirm(`Đánh dấu ${ws.length} từ là đã thuộc? Từ bạn đang học được giữ nguyên.`)) return;
-    await store.saveWords(ws.map(w => study.newWord(w, 'known')));
-    toast(`Đã đánh dấu ${ws.length} từ.`, 'Hoàn tác', async () => { await store.deleteWords(ws); toast('Đã hoàn tác.'); });
+    const { added, undo } = await store.addWords(ws.map(w => study.newWord(w, 'known')));
+    if (!added.length) return toast('Các từ này vừa được thêm ở tab khác.');
+    toast(`Đã đánh dấu ${added.length} từ.`, 'Hoàn tác', async () => { await undo(); toast('Đã hoàn tác.'); });
   };
   const file = h('input', { type: 'file', id: 's-file', accept: '.json,application/json', onchange: async () => {
     const f = file.files[0];
@@ -194,9 +198,10 @@ export function settings(part) {
       if (!confirm('Khôi phục sẽ thay toàn bộ bài và từ vựng hiện có trên máy này. Tiếp tục?')) return;
       await store.importData(json);
       study.dropTokens();
-      if ([...state.lessons.values()].some(l => l.lang === 'yue') || [...state.words.keys()].some(dict.isYue)) await loadYue();
+      let yueFail = false; // dữ liệu đã thay xong, thiếu từ điển Quảng không phải là khôi phục hỏng
+      if ([...state.lessons.values()].some(l => l.lang === 'yue') || [...state.words.keys()].some(dict.isYue)) await loadYue().catch(() => { yueFail = true; });
       applyCustom(); applyVoices(); applyTheme(); refreshDue(); page.route();
-      toast('Đã khôi phục dữ liệu.');
+      toast('Đã khôi phục dữ liệu.' + (yueFail ? ' Chưa tải được từ điển tiếng Quảng, kiểm tra mạng rồi tải lại trang.' : ''));
     } catch (e) { toast(e instanceof SyntaxError ? 'File không đọc được.' : e.message); } finally { file.value = ''; }
   } });
   const n = Object.keys(S().custom).length + S().split.length;

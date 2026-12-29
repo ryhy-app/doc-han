@@ -18,8 +18,8 @@ function mock(t, ...answers) {
   return calls;
 }
 
-test('khóa Google không vào file sao lưu; nhận dạng khóa', () => {
-  g.setKey(` ${KEY} `); assert.equal(g.getKey(), KEY); assert.ok(!exportData().includes(KEY)); g.setKey('');
+test('khóa Google không vào file sao lưu; nhận dạng khóa', async () => {
+  g.setKey(` ${KEY} `); assert.equal(g.getKey(), KEY); assert.ok(!(await exportData()).includes(KEY)); g.setKey('');
   assert.ok(g.looksLikeKey(KEY) && g.looksLikeKey('AQ.Ab8RN6K_khoa-kieu-moi-0000'));
   for (const k of ['sk-ant-api03-aaaaaaaaaaaaaaaaaaaa', 'ngắn', 'có dấu tiếng việt dài hơn hai mươi', 'a b'.repeat(10)]) assert.ok(!g.looksLikeKey(k), k);
 });

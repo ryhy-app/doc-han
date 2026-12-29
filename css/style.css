@@ -302,7 +302,7 @@ td select { min-width: 8rem; }
   .bulk { bottom: calc(4.2rem + env(safe-area-inset-bottom)); }
   .bulk { padding: .6rem; gap: .4rem; }
   .bulk .row { gap: .35rem; }
-  .bulk .to { flex-wrap: nowrap; }
+  .bulk .to { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr)); }
   .bulk button { min-height: 38px; padding: .3rem .5rem; font-size: .88rem; white-space: nowrap; }
   main:has(.bulk:not([hidden])) { padding-bottom: 14rem; }
   body:has(.bulk:not([hidden])) #toast { bottom: 14rem; }

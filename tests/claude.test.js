@@ -7,10 +7,10 @@ const c = await import('../js/claude.js');
 const { default: A } = await import('../vendor/anthropic.mjs');
 const { exportData } = await import('../js/store.js');
 
-test('khóa API không nằm trong file sao lưu', () => {
+test('khóa API không nằm trong file sao lưu', async () => {
   c.setKey('  sk-ant-bi-mat ');
   assert.equal(c.getKey(), 'sk-ant-bi-mat');
-  assert.ok(!exportData().includes('bi-mat'));
+  assert.ok(!(await exportData()).includes('bi-mat'));
   c.setKey('');
   assert.equal(c.getKey(), '');
 });

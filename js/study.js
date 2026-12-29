@@ -174,9 +174,9 @@ export function makeQuestion(rec, pool, words, { audio = true, kind } = {}) {
     options = [answer, ...shuffle(wrong).slice(0, 3)];
   } else {
     const byMeaning = kind === 'meaning' || kind === 'listenMeaning';
-    const sound = x => lookup(x)?.readings[0].p;
-    // Nghe chọn từ: loại từ đồng âm vì nghe không phân biệt được.
-    const ok = kind === 'listenWord' ? x => sound(x) !== sound(w) : undefined;
+    // Nghe chọn từ: loại từ có cách đọc trùng với âm sẽ phát, vì nghe không phân biệt được.
+    const heard = (reading || e?.readings[0])?.p.toLowerCase();
+    const ok = kind === 'listenWord' ? x => !lookup(x)?.readings.some(r => r.p.toLowerCase() === heard) : undefined;
     const show = byMeaning ? mean : textOf;
     answer = show(w);
     options = [answer, ...distract(w, show, pool, ok).map(show)];
@@ -197,7 +197,7 @@ export function applyMarks(sentences, marks) {
 
 /** File nhập vào Anki: từ, cách đọc, Hán Việt, nghĩa, câu, dịch câu, ghi chú. */
 export function ankiText(rows) {
-  const cell = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/[\t\r\n]+/g, ' ');
+  const cell = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/[\t\r\n]+/g, ' ');
   return ['#separator:tab', '#html:true', '#columns:Từ\tCách đọc\tHán Việt\tNghĩa\tCâu\tDịch câu\tGhi chú',
     ...rows.map(({ r, py, hv, m }) => [textOf(r.w), py, hv, m, r.ctx?.text, r.ctx?.vi, r.note].map(cell).join('\t'))].join('\n') + '\n';
 }

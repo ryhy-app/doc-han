@@ -205,6 +205,8 @@ function fix(ws) {
 }
 
 const MUST = /^(我|你|您|他|她|它|咱|谁|我们|你们|他们|她们|咱们|大家|就|还|也|都|总|可|又|只|必|非)$/;
+/** 得 (dé) là được, mắc: 得了第一名, 得癌症, 得冠军. */
+const GOT = /^(了|过|過|病|奖|獎|分|感冒|流感|新冠|第[一二三四五六七八九十]+[名位]|(?!看|治|养|養|探|查|防|生|领|領|颁|頒|发|發|抽|兑|兌|消|抗|退|拿|去).+(病|症|癌|炎|奖|獎|奖牌|金牌|银牌|铜牌|冠军|亚军|季军))$|^(冠军|亚军|季军|金牌|银牌|铜牌|满分|高分)/;
 /** [{ t: 'chữ', w: khóa | null, p?: pinyin theo ngữ cảnh }] – w = null là dấu câu, số, chữ Latin. */
 export function segment(text, lang) {
   const out = [];
@@ -216,7 +218,9 @@ export function segment(text, lang) {
   }
   if (last < text.length) out.push({ t: text.slice(last), w: null });
   // 我得走了: 得 sau đại từ/phó từ và trước một từ khác nghĩa là "phải", đọc děi.
-  if (lang !== 'yue') out.forEach((t, i) => { if (t.t === '得' && MUST.test(out[i - 1]?.t) && out[i + 1]?.w) t.p = 'dei3'; });
+  // 我得第一(名) là được hạng nhất, còn 我得第一时间… là phải: xét thêm từ đứng sau.
+  const got = i => (/^第.$/.test(out[i].t) ? !out[i + 1]?.w || /^[名位了]$/.test(out[i + 1].t) : GOT.test(out[i].t));
+  if (lang !== 'yue') out.forEach((t, i) => { if (t.t === '得' && MUST.test(out[i - 1]?.t) && out[i + 1]?.w && !got(i + 1)) t.p = 'dei3'; });
   return out;
 }
 

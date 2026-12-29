@@ -31,7 +31,7 @@ ${parts.map((p, k) => `${k + 1}. ${p.text}${p.full ? '' : ` (một phần của 
 }
 /** Đọc kết quả dịch: Map số thứ tự (từ 0) → bản dịch. partial: bị cắt giữa chừng thì bỏ dòng cuối chưa trọn. */
 export function readTranslation(text, count, partial) {
-  const rows = text.split('\n'), out = new Map();
+  const rows = text.split(/\r?\n/), out = new Map();
   if (partial) rows.pop();
   for (const r of rows) {
     const m = r.replace(/\*\*/g, '').match(/^\s*(\d+)\s*[.):]\s*(\S.*)$/), k = m && m[1] - 1;
