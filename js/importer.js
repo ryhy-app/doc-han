@@ -170,12 +170,33 @@ export function toText(sentences) {
 /** Có vẻ là tiếng Quảng viết theo khẩu ngữ không. */
 export const looksYue = text => (text.match(/[嘅喺咗佢哋嘢冇嗰啲唔咁嚟睇攞喇噉]/g) || []).length >= 3;
 
-/** Đọc data/explore.txt → [{ id, title, topic, src, by, ref, url, date, sentences }] */
+/** Đọc lời bài hát trong data/explore.txt, giữ mốc thời gian và khổ. */
+function parseExploreSong(input) {
+  const lines = spreadStamps(input.replace(/^\ufeff/, '').split('\n').map(l => l.trim()), true);
+  let rows;
+  if (lines.some(l => CUE.test(l))) rows = parseCues(lines);
+  else if (lines.some(l => TIME_LINE.test(l) || UNTIMED.test(l))) rows = parseClock(lines);
+  else {
+    rows = [];
+    let para = 0;
+    for (const l of lines) {
+      if (!l) { if (rows.at(-1)?.para === para) para++; continue; }
+      const [text, vi] = splitVi(l);
+      rows.push({ text, vi, start: null, end: null, para });
+    }
+  }
+  rows.forEach((r, i) => { if (r.start !== null && r.end === null) r.end = rows.slice(i + 1).find(x => x.start > r.start)?.start ?? r.start + 5; });
+  return rows.filter(r => hasHan(r.text)).map(r => ({ speaker: '', start: r.start, end: r.end, para: r.para ?? 0, text: r.text, vi: r.vi || '' }));
+}
+
+/** Đọc data/explore.txt → [{ id, title, topic, src, by, ref, url, date, kind, lang, youtube, shift, sentences }] */
 export function parseExplore(text) {
   return text.replace(/\r/g, '').split(/^=== /m).slice(1).map(part => {
     const [id, ...rest] = part.trim().split('\n'), m = { id: id.trim() };
     let i = 0;
-    for (let k; i < rest.length && (k = rest[i].match(/^(title|topic|src|by|ref|url|date): (.+)$/)); i++) m[k[1]] = k[2].trim();
-    return { ...m, sentences: parseText(rest.slice(i).join('\n')) };
+    for (let k; i < rest.length && (k = rest[i].match(/^(title|topic|src|by|ref|url|date|kind|lang|youtube|shift): (.+)$/)); i++) m[k[1]] = k[2].trim();
+    if (m.shift !== undefined) m.shift = Number(m.shift);
+    const body = rest.slice(i).join('\n');
+    return { ...m, sentences: m.kind === 'song' ? parseExploreSong(body) : parseText(body) };
   });
 }
